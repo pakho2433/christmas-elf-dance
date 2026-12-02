@@ -22,7 +22,7 @@ let finishAt = 0, countdownAt = 0, frozenTime = 0, lastBeat = -1;
 let currentNotes = new Map();
 let generation = 0;
 let photoGeneration = 0, photoUrl = null, takingPhoto = false;
-let cameraFailureMessage='';
+let cameraFailureMessage='',cameraStartCheck=false;
 const toys = [...document.querySelectorAll('.toy')];
 const dots = [...document.querySelectorAll('.beat-dots i')];
 dots.forEach((dot,i)=>{dot.textContent=String(i+1);});
@@ -100,7 +100,7 @@ function error(message) {
   clearTimeout(error.timer); error.timer = setTimeout(() => $('error').hidden = true, 6500);
 }
 function showWelcome() {
-  generation++;
+  cameraStartCheck=false;generation++;
   clearInterval(countTimer); clearTimeout(cutoffTimer);
   song.pause(); song.currentTime = 0; stopTaps();
   autoPhoto.cancel();clearPhoto(); camera.stop();
@@ -111,9 +111,18 @@ function showWelcome() {
   $('clock').textContent = '0:00'; $('progress').style.width = '0%';
   $('start').disabled = false;
 }
-async function start() {
-  if (state === 'countdown' || state === 'playing') return;
+function start() {
+  if (['countdown','playing','camera-check','starting'].includes(state)) return;
+  showWelcome();
+  cameraFailureMessage='';cameraStartCheck=true;state='camera-check';
+  updateCameraUI();$('camera-dialog').showModal();
+}
+async function beginDance() {
+  if(state!=='camera-check'||camera.pending)return;
+  state='starting';const startGeneration=generation;
   try { await unlockAudio(); } catch (_) { /* The music can still play without extra taps. */ }
+  if(state!=='starting'||generation!==startGeneration)return;
+  cameraStartCheck=false;
   clearInterval(countTimer); clearTimeout(cutoffTimer); stopTaps();
   cameraFailureMessage='';autoPhoto.cancel();clearPhoto();camera.stop();autoPhoto.reset(CAMERA_START);
   generation++;
@@ -258,6 +267,15 @@ function practice(kind) {
 }
 function updateCameraUI(){
   const ready=camera.ready;
+  $('camera-question').textContent=cameraStartCheck?'老師，相機準備好了嗎？':'讓可愛的 pose 留下來！';
+  $('camera-readiness-help').hidden=!cameraStartCheck;
+  $('camera-back').hidden=!cameraStartCheck;
+  $('camera-done').textContent=cameraStartCheck?'相機準備好了，開始舞會 ▶':'準備好了';
+  $('camera-done').disabled=cameraStartCheck&&camera.pending;
+  $('camera-done').classList.toggle('primary',cameraStartCheck);
+  $('camera-done').classList.toggle('secondary',!cameraStartCheck);
+  $('enable-camera').classList.toggle('primary',!cameraStartCheck);
+  $('enable-camera').classList.toggle('secondary',cameraStartCheck);
   $('camera-badge').textContent=ready?'相機已準備':camera.pending?'相機準備中':'結尾自動拍照';
   $('camera-preview').hidden=!ready;$('camera-placeholder').hidden=ready;
   $('pose-camera-preview').hidden=!ready;$('pose-camera-frame').hidden=!ready;
@@ -265,6 +283,7 @@ function updateCameraUI(){
   $('enable-camera').textContent=camera.pending?'正在等候相機權限⋯':'預先測試相機';
   $('disable-camera').hidden=!ready&&!camera.pending;
   $('camera-status').textContent=ready?`相機已準備；${formatTime(Math.ceil(CAMERA_START))} 開鏡頭，音樂結束直接拍照。`:camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':`${formatTime(Math.ceil(CAMERA_START))} 自動開啟相機，音樂結束直接拍照，不必先按這裡。首次使用仍需瀏覽器允許相機。`;
+  if(cameraStartCheck)$('camera-status').textContent=ready?'鏡頭已準備，確認全班都在畫面內，就可以開始舞會。':camera.pending?'正在測試相機。首次使用請在瀏覽器提示中允許相機。':'老師確認相機位置後即可開始；也可先按「預先測試相機」檢查畫面。';
   if(cameraFailureMessage)$('camera-status').textContent=cameraFailureMessage;
   $('camera-live').hidden=!ready||!!photoUrl;
   $('pose-lineup').hidden=ready||!!photoUrl;
@@ -287,6 +306,7 @@ function clearPhoto(){
   updateCameraUI();
 }
 function openCameraSettings(){
+  cameraStartCheck=false;
   if(state==='finished'){autoPhoto.cancel();cancelPhoto();}
   updateCameraUI();$('camera-dialog').showModal();
 }
@@ -340,9 +360,13 @@ $('brand').onclick = e => { e.preventDefault(); showWelcome(); };
 $('fullscreen').onclick = fullscreen;
 $('camera-setup').onclick=openCameraSettings;$('enable-finish-camera').onclick=openCameraSettings;
 $('enable-camera').onclick=enableCamera;$('disable-camera').onclick=()=>{autoPhoto.cancel();cancelPhoto();camera.stop();};
-function closeCameraSettings(){if(camera.pending){autoPhoto.cancel();camera.stop();}$('camera-dialog').close();}
-$('close-camera').onclick=closeCameraSettings;$('camera-done').onclick=closeCameraSettings;
-$('camera-dialog').addEventListener('cancel',()=>{if(camera.pending){autoPhoto.cancel();camera.stop();}});
+function closeCameraSettings(){
+  if(cameraStartCheck){showWelcome();return;}
+  if(camera.pending){autoPhoto.cancel();camera.stop();}$('camera-dialog').close();
+}
+$('close-camera').onclick=closeCameraSettings;$('camera-back').onclick=closeCameraSettings;
+$('camera-done').onclick=()=>cameraStartCheck?beginDance():closeCameraSettings();
+$('camera-dialog').addEventListener('cancel',event=>{event.preventDefault();closeCameraSettings();});
 $('take-photo').onclick=takePhoto;$('retake').onclick=takePhoto;
 $('sound').onclick = async () => {
   beatEnabled = !beatEnabled;
