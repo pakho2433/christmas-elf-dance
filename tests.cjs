@@ -23,11 +23,12 @@ test('every original musical beat is covered by a single action or a four-beat s
   assert(cues.every(c=>c.time<64&&['strong','secondary'].includes(c.accent)));
 });
 
-test('the two selected songs have distinct sources, correct cut-offs and four kinds of actions',()=>{
-  const songs=require('./assets/songs.json');assert.equal(songs.length,2);
-  assert.deepEqual(songs.map(s=>s.duration),[75,69]);assert.notEqual(songs[0].audio,songs[1].audio);
-  assert.deepEqual(songs.map(s=>core.songTiming(s).cameraStart),[68,62]);
-  assert.deepEqual(songs.map(s=>core.songTiming(s).poseStart),[64,58]);
+test('the three selected songs have distinct sources, correct endings and four kinds of actions',()=>{
+  const songs=require('./assets/songs.json');assert.equal(songs.length,3);
+  assert.deepEqual(songs.map(s=>s.duration),[75,69,70.72]);assert.equal(new Set(songs.map(s=>s.audio)).size,3);
+  assert.deepEqual(songs.map(s=>core.songTiming(s).cameraStart),[68,62,63.72]);
+  assert.deepEqual(songs.map(s=>core.songTiming(s).poseStart),[64,58,59.72]);
+  assert.deepEqual(songs.map(s=>s.movementBeats??1),[1,2,2]);
   for(const song of songs){
     const cues=core.actionNotes(song),timing=core.songTiming(song);
     assert.deepEqual([...new Set(cues.map(c=>c.kind))].sort(),['deer','santa','snowman','tree']);
@@ -41,6 +42,22 @@ test('the two selected songs have distinct sources, correct cut-offs and four ki
     assert.equal(core.poseCue(timing.poseStart-.01,song),null);assert.equal(core.poseCue(timing.poseStart,song).title,'聖誕大合照！');
     assert.equal(core.poseCue(timing.cameraStart,song).title,'望鏡頭，擺好 pose！');
   }
+});
+
+test('the complete third song keeps measured pairs and takes its photo at its exact fractional ending',async()=>{
+  const song=require('./assets/songs.json')[2],cues=core.actionNotes(song),timing=core.songTiming(song);
+  assert.equal(song.trackTitle,'聖誕快樂一齊跳');assert.equal(song.duration,70.72);
+  for(const cue of cues){
+    assert.equal(cue.time,song.pulses[cue.beatIndex].time);
+    assert.equal(cue.end,song.pulses[cue.beatIndex+cue.holdBeats].time);
+    assert.equal(cue.holdBeats,cue.kind==='snowman'?4:2);
+  }
+  let opens=0,captures=0;const camera={frameReady:true,async start(){opens++;}};
+  const flow=new AutoPhotoSession(camera,{onCapture:()=>captures++});flow.reset(timing.cameraStart);
+  flow.update({time:timing.cameraStart-.01,finished:false,visible:true});assert.equal(opens,0);
+  flow.update({time:timing.cameraStart,finished:false,visible:true});await new Promise(setImmediate);assert.equal(opens,1);
+  flow.update({time:70,finished:false,visible:true});assert.equal(captures,0);
+  flow.update({time:song.duration,finished:true,visible:true});assert.equal(captures,1);
 });
 
 test('second-song moves span two measured pulses and animate once over the full pair',()=>{

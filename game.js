@@ -39,17 +39,17 @@ function selectSong(id){
   if(song.getAttribute('src')!==asset(chosen.audio)){song.src=asset(chosen.audio);song.load();}
   for(const [i,el] of currentNotes){el.remove();}currentNotes.clear();lastBeat=-1;previousKind='';
   document.querySelectorAll('[data-song-id]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.songId===id)));
-  $('selected-song-title').textContent=chosen.title+(id==='dance-1'?' · SNOWFLAKES OF PAPER':' · 聖誕小舞會');
-  $('selected-song-range').textContent=`♫ 原曲 0:00–${formatTime(DURATION)}`;
+  $('selected-song-title').textContent=`${chosen.title} · ${chosen.trackTitle??(id==='dance-1'?'SNOWFLAKES OF PAPER':'聖誕小舞會')}`;
+  $('selected-song-range').textContent=id==='dance-3'?`♫ 全曲 · 約${formatTime(Math.ceil(DURATION))}`:`♫ 原曲 0:00–${formatTime(Math.ceil(DURATION))}`;
   const paired=chosen.movementBeats===2;
   $('session-rhythm').textContent=paired?'跟原曲強弱 · 兩拍一個動作':'跟原曲強弱 · 四拍都動起來';
   $('rhythm-heading').textContent=paired?'♫ 跟音樂強弱・兩拍一個動作':'♫ 跟音樂強弱・每拍都做';
   $('movement-help').textContent=paired?'每兩拍做一個動作，慢慢來；雪人長條仍持續四拍轉一圈。':'一般拍子每拍做動作；見到雪人長條，持續四拍慢慢轉一圈。';
   $('practice-rhythm').textContent=paired?'每兩拍做一個動作；雪人長拍持續四拍，慢慢轉一圈！':'一般動作四拍全做；雪人長拍持續四拍，慢慢轉一圈！';
   $('game-song-title').textContent=`${chosen.title} · 跟著音樂，一起動起來`;
-  $('duration-label').textContent=`/ ${formatTime(DURATION)}`;
-  $('camera-timing').textContent=`${formatTime(CAMERA_START)} 自動開鏡頭 · ${formatTime(DURATION)} 直接拍照 · 聖誕畫框`;
-  $('camera-dialog-title').textContent=`${formatTime(CAMERA_START)} 自動開鏡頭 · 直接拍大合照`;
+  $('duration-label').textContent=`/ ${formatTime(Math.ceil(DURATION))}`;
+  $('camera-timing').textContent=`${formatTime(Math.ceil(CAMERA_START))} 自動開鏡頭 · ${formatTime(Math.ceil(DURATION))} 直接拍照 · 聖誕畫框`;
+  $('camera-dialog-title').textContent=`${formatTime(Math.ceil(CAMERA_START))} 自動開鏡頭 · 直接拍大合照`;
   updateCameraUI();
 }
 function sprite(el, frame) {
@@ -264,7 +264,7 @@ function updateCameraUI(){
   $('enable-camera').hidden=ready;$('enable-camera').disabled=camera.pending;
   $('enable-camera').textContent=camera.pending?'正在等候相機權限⋯':'預先測試相機';
   $('disable-camera').hidden=!ready&&!camera.pending;
-  $('camera-status').textContent=ready?`相機已準備；${formatTime(CAMERA_START)} 開鏡頭，音樂結束直接拍照。`:camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':`${formatTime(CAMERA_START)} 自動開啟相機，音樂結束直接拍照，不必先按這裡。首次使用仍需瀏覽器允許相機。`;
+  $('camera-status').textContent=ready?`相機已準備；${formatTime(Math.ceil(CAMERA_START))} 開鏡頭，音樂結束直接拍照。`:camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':`${formatTime(Math.ceil(CAMERA_START))} 自動開啟相機，音樂結束直接拍照，不必先按這裡。首次使用仍需瀏覽器允許相機。`;
   if(cameraFailureMessage)$('camera-status').textContent=cameraFailureMessage;
   $('camera-live').hidden=!ready||!!photoUrl;
   $('pose-lineup').hidden=ready||!!photoUrl;
@@ -283,7 +283,7 @@ function clearPhoto(){
   if(photoUrl)URL.revokeObjectURL(photoUrl);
   photoUrl=null;$('photo-result').removeAttribute('src');$('download-photo').removeAttribute('href');
   $('download-photo').hidden=true;$('photo-flash').hidden=true;
-  $('photo-status').textContent=`${formatTime(CAMERA_START)} 自動開啟相機，音樂結束後直接拍照，附上聖誕畫框。`;
+  $('photo-status').textContent=`${formatTime(Math.ceil(CAMERA_START))} 自動開啟相機，音樂結束後直接拍照，附上聖誕畫框。`;
   updateCameraUI();
 }
 function openCameraSettings(){

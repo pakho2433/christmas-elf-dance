@@ -3991,5 +3991,1730 @@
       "humanAuditoryVerification": false
     },
     "movementBeats": 2
+  },
+  {
+    "duration": 70.72,
+    "beats": [
+      0.38,
+      0.86,
+      1.32,
+      1.8,
+      2.26,
+      2.72,
+      3.2,
+      3.66,
+      4.12,
+      4.6,
+      5.06,
+      5.54,
+      6.0,
+      6.46,
+      6.92,
+      7.38,
+      7.86,
+      8.32,
+      8.78,
+      9.26,
+      9.72,
+      10.2,
+      10.66,
+      11.12,
+      11.6,
+      12.06,
+      12.52,
+      13.0,
+      13.46,
+      13.92,
+      14.38,
+      14.86,
+      15.34,
+      15.8,
+      16.26,
+      16.74,
+      17.2,
+      17.66,
+      18.12,
+      18.6,
+      19.06,
+      19.54,
+      20.0,
+      20.46,
+      20.92,
+      21.4,
+      21.86,
+      22.32,
+      22.78,
+      23.26,
+      23.72,
+      24.2,
+      24.66,
+      25.12,
+      25.58,
+      26.04,
+      26.52,
+      26.98,
+      27.46,
+      27.92,
+      28.38,
+      28.86,
+      29.32,
+      29.78,
+      30.24,
+      30.7,
+      31.16,
+      31.62,
+      32.1,
+      32.56,
+      33.02,
+      33.5,
+      33.94,
+      34.42,
+      34.88,
+      35.36,
+      35.82,
+      36.28,
+      36.76,
+      37.22,
+      37.68,
+      38.14,
+      38.6,
+      39.08,
+      39.54,
+      40.02,
+      40.48,
+      40.94,
+      41.4,
+      41.86,
+      42.32,
+      42.8,
+      43.26,
+      43.72,
+      44.2,
+      44.66,
+      45.12,
+      45.6,
+      46.06,
+      46.52,
+      47.0,
+      47.46,
+      47.92,
+      48.4,
+      48.86,
+      49.32,
+      49.78,
+      50.26,
+      50.7,
+      51.18,
+      51.64,
+      52.12,
+      52.56,
+      53.04,
+      53.5,
+      53.96,
+      54.42,
+      54.9,
+      55.36,
+      55.82,
+      56.3,
+      56.76,
+      57.22,
+      57.7,
+      58.16,
+      58.62,
+      59.08,
+      59.54,
+      60.0,
+      60.46,
+      60.94,
+      61.4,
+      61.86,
+      62.34,
+      62.78,
+      63.26,
+      63.72,
+      64.2,
+      64.66,
+      65.12,
+      65.58,
+      66.04,
+      66.52,
+      66.98,
+      67.44,
+      67.9,
+      68.38,
+      68.84,
+      69.3
+    ],
+    "downbeats": [
+      0.86,
+      2.72,
+      4.6,
+      6.46,
+      8.32,
+      10.2,
+      12.06,
+      13.92,
+      15.8,
+      17.66,
+      19.54,
+      21.4,
+      23.26,
+      25.12,
+      26.98,
+      28.86,
+      30.7,
+      32.56,
+      34.42,
+      36.28,
+      38.14,
+      40.02,
+      41.86,
+      43.72,
+      45.6,
+      47.46,
+      49.32,
+      51.18,
+      53.04,
+      54.9,
+      56.76,
+      58.62,
+      60.46,
+      62.34,
+      64.2,
+      66.04,
+      67.9,
+      69.3
+    ],
+    "id": "dance-3",
+    "title": "舞蹈選擇三",
+    "trackTitle": "聖誕快樂一齊跳",
+    "audio": "assets/christmas-together.mp3",
+    "poseStart": 59.72,
+    "cameraStart": 63.72,
+    "poseReady": 67.72,
+    "estimatedBpm": 130.43,
+    "pulses": [
+      {
+        "time": 0.38,
+        "beatInBar": 4,
+        "bar": 0,
+        "strength": 0.759
+      },
+      {
+        "time": 0.86,
+        "beatInBar": 1,
+        "bar": 0,
+        "strength": 0.0
+      },
+      {
+        "time": 1.32,
+        "beatInBar": 2,
+        "bar": 0,
+        "strength": 0.99
+      },
+      {
+        "time": 1.8,
+        "beatInBar": 3,
+        "bar": 0,
+        "strength": 0.187
+      },
+      {
+        "time": 2.26,
+        "beatInBar": 4,
+        "bar": 0,
+        "strength": 0.938
+      },
+      {
+        "time": 2.72,
+        "beatInBar": 1,
+        "bar": 1,
+        "strength": 0.0
+      },
+      {
+        "time": 3.2,
+        "beatInBar": 2,
+        "bar": 1,
+        "strength": 0.868
+      },
+      {
+        "time": 3.66,
+        "beatInBar": 3,
+        "bar": 1,
+        "strength": 0.788
+      },
+      {
+        "time": 4.12,
+        "beatInBar": 4,
+        "bar": 1,
+        "strength": 1.0
+      },
+      {
+        "time": 4.6,
+        "beatInBar": 1,
+        "bar": 2,
+        "strength": 0.021
+      },
+      {
+        "time": 5.06,
+        "beatInBar": 2,
+        "bar": 2,
+        "strength": 1.0
+      },
+      {
+        "time": 5.54,
+        "beatInBar": 3,
+        "bar": 2,
+        "strength": 0.0
+      },
+      {
+        "time": 6.0,
+        "beatInBar": 4,
+        "bar": 2,
+        "strength": 0.914
+      },
+      {
+        "time": 6.46,
+        "beatInBar": 1,
+        "bar": 3,
+        "strength": 0.815
+      },
+      {
+        "time": 6.92,
+        "beatInBar": 2,
+        "bar": 3,
+        "strength": 0.669
+      },
+      {
+        "time": 7.38,
+        "beatInBar": 3,
+        "bar": 3,
+        "strength": 0.0
+      },
+      {
+        "time": 7.86,
+        "beatInBar": 4,
+        "bar": 3,
+        "strength": 0.947
+      },
+      {
+        "time": 8.32,
+        "beatInBar": 1,
+        "bar": 4,
+        "strength": 0.745
+      },
+      {
+        "time": 8.78,
+        "beatInBar": 2,
+        "bar": 4,
+        "strength": 0.561
+      },
+      {
+        "time": 9.26,
+        "beatInBar": 3,
+        "bar": 4,
+        "strength": 0.0
+      },
+      {
+        "time": 9.72,
+        "beatInBar": 4,
+        "bar": 4,
+        "strength": 0.0
+      },
+      {
+        "time": 10.2,
+        "beatInBar": 1,
+        "bar": 5,
+        "strength": 0.611
+      },
+      {
+        "time": 10.66,
+        "beatInBar": 2,
+        "bar": 5,
+        "strength": 0.553
+      },
+      {
+        "time": 11.12,
+        "beatInBar": 3,
+        "bar": 5,
+        "strength": 0.0
+      },
+      {
+        "time": 11.6,
+        "beatInBar": 4,
+        "bar": 5,
+        "strength": 0.927
+      },
+      {
+        "time": 12.06,
+        "beatInBar": 1,
+        "bar": 6,
+        "strength": 1.0
+      },
+      {
+        "time": 12.52,
+        "beatInBar": 2,
+        "bar": 6,
+        "strength": 0.087
+      },
+      {
+        "time": 13.0,
+        "beatInBar": 3,
+        "bar": 6,
+        "strength": 0.0
+      },
+      {
+        "time": 13.46,
+        "beatInBar": 4,
+        "bar": 6,
+        "strength": 1.0
+      },
+      {
+        "time": 13.92,
+        "beatInBar": 1,
+        "bar": 7,
+        "strength": 0.0
+      },
+      {
+        "time": 14.38,
+        "beatInBar": 2,
+        "bar": 7,
+        "strength": 0.285
+      },
+      {
+        "time": 14.86,
+        "beatInBar": 3,
+        "bar": 7,
+        "strength": 0.005
+      },
+      {
+        "time": 15.34,
+        "beatInBar": 4,
+        "bar": 7,
+        "strength": 0.812
+      },
+      {
+        "time": 15.8,
+        "beatInBar": 1,
+        "bar": 8,
+        "strength": 0.249
+      },
+      {
+        "time": 16.26,
+        "beatInBar": 2,
+        "bar": 8,
+        "strength": 0.774
+      },
+      {
+        "time": 16.74,
+        "beatInBar": 3,
+        "bar": 8,
+        "strength": 0.09
+      },
+      {
+        "time": 17.2,
+        "beatInBar": 4,
+        "bar": 8,
+        "strength": 1.0
+      },
+      {
+        "time": 17.66,
+        "beatInBar": 1,
+        "bar": 9,
+        "strength": 0.455
+      },
+      {
+        "time": 18.12,
+        "beatInBar": 2,
+        "bar": 9,
+        "strength": 1.0
+      },
+      {
+        "time": 18.6,
+        "beatInBar": 3,
+        "bar": 9,
+        "strength": 0.0
+      },
+      {
+        "time": 19.06,
+        "beatInBar": 4,
+        "bar": 9,
+        "strength": 0.0
+      },
+      {
+        "time": 19.54,
+        "beatInBar": 1,
+        "bar": 10,
+        "strength": 0.504
+      },
+      {
+        "time": 20.0,
+        "beatInBar": 2,
+        "bar": 10,
+        "strength": 1.0
+      },
+      {
+        "time": 20.46,
+        "beatInBar": 3,
+        "bar": 10,
+        "strength": 0.45
+      },
+      {
+        "time": 20.92,
+        "beatInBar": 4,
+        "bar": 10,
+        "strength": 0.094
+      },
+      {
+        "time": 21.4,
+        "beatInBar": 1,
+        "bar": 11,
+        "strength": 0.257
+      },
+      {
+        "time": 21.86,
+        "beatInBar": 2,
+        "bar": 11,
+        "strength": 0.0
+      },
+      {
+        "time": 22.32,
+        "beatInBar": 3,
+        "bar": 11,
+        "strength": 0.0
+      },
+      {
+        "time": 22.78,
+        "beatInBar": 4,
+        "bar": 11,
+        "strength": 0.687
+      },
+      {
+        "time": 23.26,
+        "beatInBar": 1,
+        "bar": 12,
+        "strength": 0.233
+      },
+      {
+        "time": 23.72,
+        "beatInBar": 2,
+        "bar": 12,
+        "strength": 1.0
+      },
+      {
+        "time": 24.2,
+        "beatInBar": 3,
+        "bar": 12,
+        "strength": 0.0
+      },
+      {
+        "time": 24.66,
+        "beatInBar": 4,
+        "bar": 12,
+        "strength": 0.421
+      },
+      {
+        "time": 25.12,
+        "beatInBar": 1,
+        "bar": 13,
+        "strength": 0.544
+      },
+      {
+        "time": 25.58,
+        "beatInBar": 2,
+        "bar": 13,
+        "strength": 0.869
+      },
+      {
+        "time": 26.04,
+        "beatInBar": 3,
+        "bar": 13,
+        "strength": 0.465
+      },
+      {
+        "time": 26.52,
+        "beatInBar": 4,
+        "bar": 13,
+        "strength": 1.0
+      },
+      {
+        "time": 26.98,
+        "beatInBar": 1,
+        "bar": 14,
+        "strength": 0.256
+      },
+      {
+        "time": 27.46,
+        "beatInBar": 2,
+        "bar": 14,
+        "strength": 0.453
+      },
+      {
+        "time": 27.92,
+        "beatInBar": 3,
+        "bar": 14,
+        "strength": 0.0
+      },
+      {
+        "time": 28.38,
+        "beatInBar": 4,
+        "bar": 14,
+        "strength": 0.883
+      },
+      {
+        "time": 28.86,
+        "beatInBar": 1,
+        "bar": 15,
+        "strength": 0.196
+      },
+      {
+        "time": 29.32,
+        "beatInBar": 2,
+        "bar": 15,
+        "strength": 1.0
+      },
+      {
+        "time": 29.78,
+        "beatInBar": 3,
+        "bar": 15,
+        "strength": 0.975
+      },
+      {
+        "time": 30.24,
+        "beatInBar": 4,
+        "bar": 15,
+        "strength": 1.0
+      },
+      {
+        "time": 30.7,
+        "beatInBar": 1,
+        "bar": 16,
+        "strength": 0.0
+      },
+      {
+        "time": 31.16,
+        "beatInBar": 2,
+        "bar": 16,
+        "strength": 0.422
+      },
+      {
+        "time": 31.62,
+        "beatInBar": 3,
+        "bar": 16,
+        "strength": 0.027
+      },
+      {
+        "time": 32.1,
+        "beatInBar": 4,
+        "bar": 16,
+        "strength": 0.194
+      },
+      {
+        "time": 32.56,
+        "beatInBar": 1,
+        "bar": 17,
+        "strength": 0.0
+      },
+      {
+        "time": 33.02,
+        "beatInBar": 2,
+        "bar": 17,
+        "strength": 0.0
+      },
+      {
+        "time": 33.5,
+        "beatInBar": 3,
+        "bar": 17,
+        "strength": 0.127
+      },
+      {
+        "time": 33.94,
+        "beatInBar": 4,
+        "bar": 17,
+        "strength": 0.008
+      },
+      {
+        "time": 34.42,
+        "beatInBar": 1,
+        "bar": 18,
+        "strength": 0.178
+      },
+      {
+        "time": 34.88,
+        "beatInBar": 2,
+        "bar": 18,
+        "strength": 0.151
+      },
+      {
+        "time": 35.36,
+        "beatInBar": 3,
+        "bar": 18,
+        "strength": 0.351
+      },
+      {
+        "time": 35.82,
+        "beatInBar": 4,
+        "bar": 18,
+        "strength": 1.0
+      },
+      {
+        "time": 36.28,
+        "beatInBar": 1,
+        "bar": 19,
+        "strength": 1.0
+      },
+      {
+        "time": 36.76,
+        "beatInBar": 2,
+        "bar": 19,
+        "strength": 0.559
+      },
+      {
+        "time": 37.22,
+        "beatInBar": 3,
+        "bar": 19,
+        "strength": 0.687
+      },
+      {
+        "time": 37.68,
+        "beatInBar": 4,
+        "bar": 19,
+        "strength": 0.897
+      },
+      {
+        "time": 38.14,
+        "beatInBar": 1,
+        "bar": 20,
+        "strength": 0.0
+      },
+      {
+        "time": 38.6,
+        "beatInBar": 2,
+        "bar": 20,
+        "strength": 1.0
+      },
+      {
+        "time": 39.08,
+        "beatInBar": 3,
+        "bar": 20,
+        "strength": 0.0
+      },
+      {
+        "time": 39.54,
+        "beatInBar": 4,
+        "bar": 20,
+        "strength": 0.433
+      },
+      {
+        "time": 40.02,
+        "beatInBar": 1,
+        "bar": 21,
+        "strength": 0.0
+      },
+      {
+        "time": 40.48,
+        "beatInBar": 2,
+        "bar": 21,
+        "strength": 0.655
+      },
+      {
+        "time": 40.94,
+        "beatInBar": 3,
+        "bar": 21,
+        "strength": 0.048
+      },
+      {
+        "time": 41.4,
+        "beatInBar": 4,
+        "bar": 21,
+        "strength": 1.0
+      },
+      {
+        "time": 41.86,
+        "beatInBar": 1,
+        "bar": 22,
+        "strength": 0.603
+      },
+      {
+        "time": 42.32,
+        "beatInBar": 2,
+        "bar": 22,
+        "strength": 0.294
+      },
+      {
+        "time": 42.8,
+        "beatInBar": 3,
+        "bar": 22,
+        "strength": 0.824
+      },
+      {
+        "time": 43.26,
+        "beatInBar": 4,
+        "bar": 22,
+        "strength": 0.0
+      },
+      {
+        "time": 43.72,
+        "beatInBar": 1,
+        "bar": 23,
+        "strength": 0.195
+      },
+      {
+        "time": 44.2,
+        "beatInBar": 2,
+        "bar": 23,
+        "strength": 0.782
+      },
+      {
+        "time": 44.66,
+        "beatInBar": 3,
+        "bar": 23,
+        "strength": 0.224
+      },
+      {
+        "time": 45.12,
+        "beatInBar": 4,
+        "bar": 23,
+        "strength": 0.919
+      },
+      {
+        "time": 45.6,
+        "beatInBar": 1,
+        "bar": 24,
+        "strength": 0.0
+      },
+      {
+        "time": 46.06,
+        "beatInBar": 2,
+        "bar": 24,
+        "strength": 0.817
+      },
+      {
+        "time": 46.52,
+        "beatInBar": 3,
+        "bar": 24,
+        "strength": 0.0
+      },
+      {
+        "time": 47.0,
+        "beatInBar": 4,
+        "bar": 24,
+        "strength": 1.0
+      },
+      {
+        "time": 47.46,
+        "beatInBar": 1,
+        "bar": 25,
+        "strength": 0.0
+      },
+      {
+        "time": 47.92,
+        "beatInBar": 2,
+        "bar": 25,
+        "strength": 0.724
+      },
+      {
+        "time": 48.4,
+        "beatInBar": 3,
+        "bar": 25,
+        "strength": 0.207
+      },
+      {
+        "time": 48.86,
+        "beatInBar": 4,
+        "bar": 25,
+        "strength": 1.0
+      },
+      {
+        "time": 49.32,
+        "beatInBar": 1,
+        "bar": 26,
+        "strength": 0.628
+      },
+      {
+        "time": 49.78,
+        "beatInBar": 2,
+        "bar": 26,
+        "strength": 0.486
+      },
+      {
+        "time": 50.26,
+        "beatInBar": 3,
+        "bar": 26,
+        "strength": 0.176
+      },
+      {
+        "time": 50.7,
+        "beatInBar": 4,
+        "bar": 26,
+        "strength": 0.907
+      },
+      {
+        "time": 51.18,
+        "beatInBar": 1,
+        "bar": 27,
+        "strength": 0.0
+      },
+      {
+        "time": 51.64,
+        "beatInBar": 2,
+        "bar": 27,
+        "strength": 0.642
+      },
+      {
+        "time": 52.12,
+        "beatInBar": 3,
+        "bar": 27,
+        "strength": 0.0
+      },
+      {
+        "time": 52.56,
+        "beatInBar": 4,
+        "bar": 27,
+        "strength": 0.707
+      },
+      {
+        "time": 53.04,
+        "beatInBar": 1,
+        "bar": 28,
+        "strength": 0.0
+      },
+      {
+        "time": 53.5,
+        "beatInBar": 2,
+        "bar": 28,
+        "strength": 0.152
+      },
+      {
+        "time": 53.96,
+        "beatInBar": 3,
+        "bar": 28,
+        "strength": 0.295
+      },
+      {
+        "time": 54.42,
+        "beatInBar": 4,
+        "bar": 28,
+        "strength": 0.961
+      },
+      {
+        "time": 54.9,
+        "beatInBar": 1,
+        "bar": 29,
+        "strength": 0.0
+      },
+      {
+        "time": 55.36,
+        "beatInBar": 2,
+        "bar": 29,
+        "strength": 0.943
+      },
+      {
+        "time": 55.82,
+        "beatInBar": 3,
+        "bar": 29,
+        "strength": 0.605
+      },
+      {
+        "time": 56.3,
+        "beatInBar": 4,
+        "bar": 29,
+        "strength": 0.809
+      },
+      {
+        "time": 56.76,
+        "beatInBar": 1,
+        "bar": 30,
+        "strength": 0.937
+      },
+      {
+        "time": 57.22,
+        "beatInBar": 2,
+        "bar": 30,
+        "strength": 1.0
+      },
+      {
+        "time": 57.7,
+        "beatInBar": 3,
+        "bar": 30,
+        "strength": 0.324
+      },
+      {
+        "time": 58.16,
+        "beatInBar": 4,
+        "bar": 30,
+        "strength": 1.0
+      },
+      {
+        "time": 58.62,
+        "beatInBar": 1,
+        "bar": 31,
+        "strength": 0.355
+      },
+      {
+        "time": 59.08,
+        "beatInBar": 2,
+        "bar": 31,
+        "strength": 1.0
+      },
+      {
+        "time": 59.54,
+        "beatInBar": 3,
+        "bar": 31,
+        "strength": 0.0
+      },
+      {
+        "time": 60.0,
+        "beatInBar": 4,
+        "bar": 31,
+        "strength": 0.755
+      },
+      {
+        "time": 60.46,
+        "beatInBar": 1,
+        "bar": 32,
+        "strength": 0.239
+      },
+      {
+        "time": 60.94,
+        "beatInBar": 2,
+        "bar": 32,
+        "strength": 0.987
+      },
+      {
+        "time": 61.4,
+        "beatInBar": 3,
+        "bar": 32,
+        "strength": 0.576
+      },
+      {
+        "time": 61.86,
+        "beatInBar": 4,
+        "bar": 32,
+        "strength": 0.0
+      },
+      {
+        "time": 62.34,
+        "beatInBar": 1,
+        "bar": 33,
+        "strength": 0.841
+      },
+      {
+        "time": 62.78,
+        "beatInBar": 2,
+        "bar": 33,
+        "strength": 0.0
+      },
+      {
+        "time": 63.26,
+        "beatInBar": 3,
+        "bar": 33,
+        "strength": 0.0
+      },
+      {
+        "time": 63.72,
+        "beatInBar": 4,
+        "bar": 33,
+        "strength": 0.466
+      },
+      {
+        "time": 64.2,
+        "beatInBar": 1,
+        "bar": 34,
+        "strength": 0.874
+      },
+      {
+        "time": 64.66,
+        "beatInBar": 2,
+        "bar": 34,
+        "strength": 0.431
+      },
+      {
+        "time": 65.12,
+        "beatInBar": 3,
+        "bar": 34,
+        "strength": 0.606
+      },
+      {
+        "time": 65.58,
+        "beatInBar": 4,
+        "bar": 34,
+        "strength": 0.836
+      },
+      {
+        "time": 66.04,
+        "beatInBar": 1,
+        "bar": 35,
+        "strength": 0.0
+      },
+      {
+        "time": 66.52,
+        "beatInBar": 2,
+        "bar": 35,
+        "strength": 0.774
+      },
+      {
+        "time": 66.98,
+        "beatInBar": 3,
+        "bar": 35,
+        "strength": 0.0
+      },
+      {
+        "time": 67.44,
+        "beatInBar": 4,
+        "bar": 35,
+        "strength": 0.662
+      },
+      {
+        "time": 67.9,
+        "beatInBar": 1,
+        "bar": 36,
+        "strength": 0.835
+      },
+      {
+        "time": 68.38,
+        "beatInBar": 2,
+        "bar": 36,
+        "strength": 1.0
+      },
+      {
+        "time": 68.84,
+        "beatInBar": 3,
+        "bar": 36,
+        "strength": 1.0
+      },
+      {
+        "time": 69.3,
+        "beatInBar": 1,
+        "bar": 37,
+        "strength": 0.0
+      }
+    ],
+    "cues": [
+      {
+        "time": 0.86,
+        "beatInBar": 1,
+        "bar": 0,
+        "strength": 0.0,
+        "beatIndex": 1,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 1.8,
+        "holdBeats": 2
+      },
+      {
+        "time": 1.8,
+        "beatInBar": 3,
+        "bar": 0,
+        "strength": 0.187,
+        "beatIndex": 3,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 2.72,
+        "holdBeats": 2
+      },
+      {
+        "time": 2.72,
+        "beatInBar": 1,
+        "bar": 1,
+        "strength": 0.0,
+        "beatIndex": 5,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 3.66,
+        "holdBeats": 2
+      },
+      {
+        "time": 3.66,
+        "beatInBar": 3,
+        "bar": 1,
+        "strength": 0.788,
+        "beatIndex": 7,
+        "kind": "santa",
+        "accent": "strong",
+        "end": 4.6,
+        "holdBeats": 2
+      },
+      {
+        "time": 4.6,
+        "beatInBar": 1,
+        "bar": 2,
+        "strength": 0.021,
+        "beatIndex": 9,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 5.54,
+        "holdBeats": 2
+      },
+      {
+        "time": 5.54,
+        "beatInBar": 3,
+        "bar": 2,
+        "strength": 0.0,
+        "beatIndex": 11,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 6.46,
+        "holdBeats": 2
+      },
+      {
+        "time": 6.46,
+        "beatInBar": 1,
+        "bar": 3,
+        "strength": 0.815,
+        "beatIndex": 13,
+        "kind": "santa",
+        "accent": "strong",
+        "end": 7.38,
+        "holdBeats": 2
+      },
+      {
+        "time": 7.38,
+        "beatInBar": 3,
+        "bar": 3,
+        "strength": 0.0,
+        "beatIndex": 15,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 8.32,
+        "holdBeats": 2
+      },
+      {
+        "time": 8.32,
+        "beatInBar": 1,
+        "bar": 4,
+        "strength": 0.745,
+        "beatIndex": 17,
+        "kind": "snowman",
+        "accent": "strong",
+        "end": 10.2,
+        "holdBeats": 4
+      },
+      {
+        "time": 10.2,
+        "beatInBar": 1,
+        "bar": 5,
+        "strength": 0.611,
+        "beatIndex": 21,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 11.12,
+        "holdBeats": 2
+      },
+      {
+        "time": 11.12,
+        "beatInBar": 3,
+        "bar": 5,
+        "strength": 0.0,
+        "beatIndex": 23,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 12.06,
+        "holdBeats": 2
+      },
+      {
+        "time": 12.06,
+        "beatInBar": 1,
+        "bar": 6,
+        "strength": 1.0,
+        "beatIndex": 25,
+        "kind": "deer",
+        "accent": "strong",
+        "end": 13.0,
+        "holdBeats": 2
+      },
+      {
+        "time": 13.0,
+        "beatInBar": 3,
+        "bar": 6,
+        "strength": 0.0,
+        "beatIndex": 27,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 13.92,
+        "holdBeats": 2
+      },
+      {
+        "time": 13.92,
+        "beatInBar": 1,
+        "bar": 7,
+        "strength": 0.0,
+        "beatIndex": 29,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 14.86,
+        "holdBeats": 2
+      },
+      {
+        "time": 14.86,
+        "beatInBar": 3,
+        "bar": 7,
+        "strength": 0.005,
+        "beatIndex": 31,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 15.8,
+        "holdBeats": 2
+      },
+      {
+        "time": 15.8,
+        "beatInBar": 1,
+        "bar": 8,
+        "strength": 0.249,
+        "beatIndex": 33,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 16.74,
+        "holdBeats": 2
+      },
+      {
+        "time": 16.74,
+        "beatInBar": 3,
+        "bar": 8,
+        "strength": 0.09,
+        "beatIndex": 35,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 17.66,
+        "holdBeats": 2
+      },
+      {
+        "time": 17.66,
+        "beatInBar": 1,
+        "bar": 9,
+        "strength": 0.455,
+        "beatIndex": 37,
+        "kind": "snowman",
+        "accent": "secondary",
+        "end": 19.54,
+        "holdBeats": 4
+      },
+      {
+        "time": 19.54,
+        "beatInBar": 1,
+        "bar": 10,
+        "strength": 0.504,
+        "beatIndex": 41,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 20.46,
+        "holdBeats": 2
+      },
+      {
+        "time": 20.46,
+        "beatInBar": 3,
+        "bar": 10,
+        "strength": 0.45,
+        "beatIndex": 43,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 21.4,
+        "holdBeats": 2
+      },
+      {
+        "time": 21.4,
+        "beatInBar": 1,
+        "bar": 11,
+        "strength": 0.257,
+        "beatIndex": 45,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 22.32,
+        "holdBeats": 2
+      },
+      {
+        "time": 22.32,
+        "beatInBar": 3,
+        "bar": 11,
+        "strength": 0.0,
+        "beatIndex": 47,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 23.26,
+        "holdBeats": 2
+      },
+      {
+        "time": 23.26,
+        "beatInBar": 1,
+        "bar": 12,
+        "strength": 0.233,
+        "beatIndex": 49,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 24.2,
+        "holdBeats": 2
+      },
+      {
+        "time": 24.2,
+        "beatInBar": 3,
+        "bar": 12,
+        "strength": 0.0,
+        "beatIndex": 51,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 25.12,
+        "holdBeats": 2
+      },
+      {
+        "time": 25.12,
+        "beatInBar": 1,
+        "bar": 13,
+        "strength": 0.544,
+        "beatIndex": 53,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 26.04,
+        "holdBeats": 2
+      },
+      {
+        "time": 26.04,
+        "beatInBar": 3,
+        "bar": 13,
+        "strength": 0.465,
+        "beatIndex": 55,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 26.98,
+        "holdBeats": 2
+      },
+      {
+        "time": 26.98,
+        "beatInBar": 1,
+        "bar": 14,
+        "strength": 0.256,
+        "beatIndex": 57,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 27.92,
+        "holdBeats": 2
+      },
+      {
+        "time": 27.92,
+        "beatInBar": 3,
+        "bar": 14,
+        "strength": 0.0,
+        "beatIndex": 59,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 28.86,
+        "holdBeats": 2
+      },
+      {
+        "time": 28.86,
+        "beatInBar": 1,
+        "bar": 15,
+        "strength": 0.196,
+        "beatIndex": 61,
+        "kind": "snowman",
+        "accent": "secondary",
+        "end": 30.7,
+        "holdBeats": 4
+      },
+      {
+        "time": 30.7,
+        "beatInBar": 1,
+        "bar": 16,
+        "strength": 0.0,
+        "beatIndex": 65,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 31.62,
+        "holdBeats": 2
+      },
+      {
+        "time": 31.62,
+        "beatInBar": 3,
+        "bar": 16,
+        "strength": 0.027,
+        "beatIndex": 67,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 32.56,
+        "holdBeats": 2
+      },
+      {
+        "time": 32.56,
+        "beatInBar": 1,
+        "bar": 17,
+        "strength": 0.0,
+        "beatIndex": 69,
+        "kind": "snowman",
+        "accent": "secondary",
+        "end": 34.42,
+        "holdBeats": 4
+      },
+      {
+        "time": 34.42,
+        "beatInBar": 1,
+        "bar": 18,
+        "strength": 0.178,
+        "beatIndex": 73,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 35.36,
+        "holdBeats": 2
+      },
+      {
+        "time": 35.36,
+        "beatInBar": 3,
+        "bar": 18,
+        "strength": 0.351,
+        "beatIndex": 75,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 36.28,
+        "holdBeats": 2
+      },
+      {
+        "time": 36.28,
+        "beatInBar": 1,
+        "bar": 19,
+        "strength": 1.0,
+        "beatIndex": 77,
+        "kind": "deer",
+        "accent": "strong",
+        "end": 37.22,
+        "holdBeats": 2
+      },
+      {
+        "time": 37.22,
+        "beatInBar": 3,
+        "bar": 19,
+        "strength": 0.687,
+        "beatIndex": 79,
+        "kind": "deer",
+        "accent": "strong",
+        "end": 38.14,
+        "holdBeats": 2
+      },
+      {
+        "time": 38.14,
+        "beatInBar": 1,
+        "bar": 20,
+        "strength": 0.0,
+        "beatIndex": 81,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 39.08,
+        "holdBeats": 2
+      },
+      {
+        "time": 39.08,
+        "beatInBar": 3,
+        "bar": 20,
+        "strength": 0.0,
+        "beatIndex": 83,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 40.02,
+        "holdBeats": 2
+      },
+      {
+        "time": 40.02,
+        "beatInBar": 1,
+        "bar": 21,
+        "strength": 0.0,
+        "beatIndex": 85,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 40.94,
+        "holdBeats": 2
+      },
+      {
+        "time": 40.94,
+        "beatInBar": 3,
+        "bar": 21,
+        "strength": 0.048,
+        "beatIndex": 87,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 41.86,
+        "holdBeats": 2
+      },
+      {
+        "time": 41.86,
+        "beatInBar": 1,
+        "bar": 22,
+        "strength": 0.603,
+        "beatIndex": 89,
+        "kind": "snowman",
+        "accent": "secondary",
+        "end": 43.72,
+        "holdBeats": 4
+      },
+      {
+        "time": 43.72,
+        "beatInBar": 1,
+        "bar": 23,
+        "strength": 0.195,
+        "beatIndex": 93,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 44.66,
+        "holdBeats": 2
+      },
+      {
+        "time": 44.66,
+        "beatInBar": 3,
+        "bar": 23,
+        "strength": 0.224,
+        "beatIndex": 95,
+        "kind": "tree",
+        "accent": "secondary",
+        "end": 45.6,
+        "holdBeats": 2
+      },
+      {
+        "time": 45.6,
+        "beatInBar": 1,
+        "bar": 24,
+        "strength": 0.0,
+        "beatIndex": 97,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 46.52,
+        "holdBeats": 2
+      },
+      {
+        "time": 46.52,
+        "beatInBar": 3,
+        "bar": 24,
+        "strength": 0.0,
+        "beatIndex": 99,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 47.46,
+        "holdBeats": 2
+      },
+      {
+        "time": 47.46,
+        "beatInBar": 1,
+        "bar": 25,
+        "strength": 0.0,
+        "beatIndex": 101,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 48.4,
+        "holdBeats": 2
+      },
+      {
+        "time": 48.4,
+        "beatInBar": 3,
+        "bar": 25,
+        "strength": 0.207,
+        "beatIndex": 103,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 49.32,
+        "holdBeats": 2
+      },
+      {
+        "time": 49.32,
+        "beatInBar": 1,
+        "bar": 26,
+        "strength": 0.628,
+        "beatIndex": 105,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 50.26,
+        "holdBeats": 2
+      },
+      {
+        "time": 50.26,
+        "beatInBar": 3,
+        "bar": 26,
+        "strength": 0.176,
+        "beatIndex": 107,
+        "kind": "santa",
+        "accent": "secondary",
+        "end": 51.18,
+        "holdBeats": 2
+      },
+      {
+        "time": 51.18,
+        "beatInBar": 1,
+        "bar": 27,
+        "strength": 0.0,
+        "beatIndex": 109,
+        "kind": "snowman",
+        "accent": "secondary",
+        "end": 53.04,
+        "holdBeats": 4
+      },
+      {
+        "time": 53.04,
+        "beatInBar": 1,
+        "bar": 28,
+        "strength": 0.0,
+        "beatIndex": 113,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 53.96,
+        "holdBeats": 2
+      },
+      {
+        "time": 53.96,
+        "beatInBar": 3,
+        "bar": 28,
+        "strength": 0.295,
+        "beatIndex": 115,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 54.9,
+        "holdBeats": 2
+      },
+      {
+        "time": 54.9,
+        "beatInBar": 1,
+        "bar": 29,
+        "strength": 0.0,
+        "beatIndex": 117,
+        "kind": "snowman",
+        "accent": "secondary",
+        "end": 56.76,
+        "holdBeats": 4
+      },
+      {
+        "time": 56.76,
+        "beatInBar": 1,
+        "bar": 30,
+        "strength": 0.937,
+        "beatIndex": 121,
+        "kind": "deer",
+        "accent": "strong",
+        "end": 57.7,
+        "holdBeats": 2
+      },
+      {
+        "time": 57.7,
+        "beatInBar": 3,
+        "bar": 30,
+        "strength": 0.324,
+        "beatIndex": 123,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 58.62,
+        "holdBeats": 2
+      },
+      {
+        "time": 58.62,
+        "beatInBar": 1,
+        "bar": 31,
+        "strength": 0.355,
+        "beatIndex": 125,
+        "kind": "deer",
+        "accent": "secondary",
+        "end": 59.54,
+        "holdBeats": 2
+      }
+    ],
+    "analysis": {
+      "beatTracker": "Beat This! final0",
+      "accentSource": "local low/mid/high percussive attack energy relative to surrounding 8 seconds",
+      "longCueInterpretation": "Four-beat classroom choreography selected from harmonic continuity; not a vocal note transcription",
+      "humanAuditoryVerification": false,
+      "selection": "Two detected musical pulses per ordinary action from the first downbeat; original four-beat snowman holds preserved. Wait during pickup and the incomplete final pair."
+    },
+    "movementBeats": 2,
+    "chartVersion": "dance-three-two-beat-20261202"
   }
 ]
