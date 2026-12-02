@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const song = $('music');
 const asset = path => window.LOCAL_ASSETS?.[path] ?? path;
 const DURATION = 75;
-const {POSE_START,actionNotes,indexAt,movementFrame,poseCue,photoCountdown} = window.DanceCore;
+const {POSE_START,actionNotes,indexAt,movementFrame,poseCue} = window.DanceCore;
 const BEATS = window.SONG.beats;
 const ACTION_NOTES = actionNotes(window.SONG);
 const PULSES = window.SONG.pulses;
@@ -20,13 +20,13 @@ let context, beatEnabled = true, scheduled = new Set(), nodes = new Set();
 let finishAt = 0, countdownAt = 0, frozenTime = 0, lastBeat = -1;
 let currentNotes = new Map();
 let generation = 0;
-let photoJob = null, photoGeneration = 0, photoUrl = null, takingPhoto = false;
+let photoGeneration = 0, photoUrl = null, takingPhoto = false;
 let cameraFailureMessage='';
 const toys = [...document.querySelectorAll('.toy')];
 const dots = [...document.querySelectorAll('.beat-dots i')];
 dots.forEach((dot,i)=>{dot.textContent=String(i+1);});
 const camera = new window.DanceCamera.Camera({mediaDevices:navigator.mediaDevices,videos:[$('camera-preview'),$('camera-live'),$('pose-camera-preview')],onChange:updateCameraUI});
-const autoPhoto = new window.DanceCamera.AutoPhotoSession(camera,{onCountdown:startPhotoCountdown,onError:cameraError,onChange:updateCameraUI});
+const autoPhoto = new window.DanceCamera.AutoPhotoSession(camera,{onCapture:takePhoto,onError:cameraError,onChange:updateCameraUI});
 
 function sprite(el, frame) {
   frame = (Math.floor(frame) % 16 + 16) % 16;
@@ -141,7 +141,7 @@ function finish() {
   document.querySelectorAll('.pose-lineup .toy').forEach((el,i) => sprite(el,[4,8,4][i]));
   updateCameraUI();
   if(autoPhoto.error)cameraError(autoPhoto.error);
-  else if(!camera.frameReady){$('finish-title').textContent='相機準備中，先笑一笑！';$('finish-sub').textContent='相機畫面準備好，就會自動倒數拍照。';}
+  else if(!camera.frameReady){$('finish-title').textContent='相機準備中，先笑一笑！';$('finish-sub').textContent='相機畫面準備好，就會直接拍照，不再倒數。';}
 }
 function updateAction(kind) {
   if (kind === previousKind) return;
@@ -158,7 +158,8 @@ function updateAction(kind) {
 }
 function drawNotes(time) {
   // Keep symbols separated on smaller screens; media time is the source of truth.
-  const horizon = Math.max(2,Math.min(4,$('lane').clientWidth * .82 / 150));
+  const symbolSpacing=window.innerWidth<=520?72:window.innerWidth<=800?84:96;
+  const horizon = Math.max(.8,Math.min(4,$('lane').clientWidth * .82 * .48 / symbolSpacing));
   const visible = new Set();
   for (let i = 0; i < ACTION_NOTES.length; i++) {
     const delta = ACTION_NOTES[i].time - time;
@@ -184,6 +185,7 @@ function updateGame(time) {
   const currentCue=ACTION_NOTES[Math.max(0,cueIndex)],kind=currentCue.kind;
   $('game').classList.toggle('pose-mode',time>=POSE_START);
   $('pose-party').hidden=time<POSE_START;
+  $('pose-party').classList.toggle('camera-mode',time>=68);
   if (time < POSE_START) {
     updateAction(kind);
     const nextCue=ACTION_NOTES.find((cue,i)=>i>cueIndex&&cue.kind!==kind);
@@ -226,24 +228,23 @@ function updateCameraUI(){
   const ready=camera.ready;
   $('camera-badge').textContent=ready?'相機已準備':camera.pending?'相機準備中':'結尾自動拍照';
   $('camera-preview').hidden=!ready;$('camera-placeholder').hidden=ready;
-  $('pose-camera-preview').hidden=!ready;
+  $('pose-camera-preview').hidden=!ready;$('pose-camera-frame').hidden=!ready;
   $('enable-camera').hidden=ready;$('enable-camera').disabled=camera.pending;
   $('enable-camera').textContent=camera.pending?'正在等候相機權限⋯':'預先測試相機';
   $('disable-camera').hidden=!ready&&!camera.pending;
-  $('camera-status').textContent=ready?'相機已準備，結尾會自動倒數拍照。':camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':'結尾會自動開啟相機並倒數拍照，不必先按這裡。首次使用仍需瀏覽器允許相機。';
+  $('camera-status').textContent=ready?'相機已準備；1:08 開鏡頭，音樂結束直接拍照。':camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':'1:08 自動開啟相機，音樂結束直接拍照，不必先按這裡。首次使用仍需瀏覽器允許相機。';
   if(cameraFailureMessage)$('camera-status').textContent=cameraFailureMessage;
   $('camera-live').hidden=!ready||!!photoUrl;
   $('pose-lineup').hidden=ready||!!photoUrl;
   $('photo-result').hidden=!photoUrl;
   document.querySelector('.photo-frame-label').hidden=!!photoUrl;
-  $('take-photo').hidden=!ready||!!photoUrl||!!photoJob||takingPhoto;
+  $('festive-overlay').hidden=!!photoUrl;
+  $('take-photo').hidden=!ready||!!photoUrl||takingPhoto;
   $('enable-finish-camera').hidden=ready||!!photoUrl;
   $('retake').hidden=!photoUrl||!ready;
-  if(!ready&&photoJob){photoJob=null;$('photo-count').hidden=true;$('cancel-photo').hidden=true;}
 }
 function cancelPhoto(){
-  photoJob=null;photoGeneration++;takingPhoto=false;
-  $('photo-count').hidden=true;$('cancel-photo').hidden=true;
+  photoGeneration++;takingPhoto=false;
   updateCameraUI();
 }
 function clearPhoto(){
@@ -251,12 +252,12 @@ function clearPhoto(){
   if(photoUrl)URL.revokeObjectURL(photoUrl);
   photoUrl=null;$('photo-result').removeAttribute('src');$('download-photo').removeAttribute('href');
   $('download-photo').hidden=true;$('photo-flash').hidden=true;
-  $('photo-status').textContent='結尾會自動開啟相機，畫面準備好後自動倒數拍照。';
+  $('photo-status').textContent='1:08 自動開啟相機，音樂結束後直接拍照，附上聖誕畫框。';
   updateCameraUI();
 }
 function openCameraSettings(){
   if(state==='playing')pause();
-  if(photoJob){autoPhoto.cancel();cancelPhoto();}
+  if(state==='finished'){autoPhoto.cancel();cancelPhoto();}
   updateCameraUI();$('camera-dialog').showModal();
 }
 async function enableCamera(){
@@ -269,18 +270,11 @@ function cameraError(err){
   $('camera-status').textContent=message;$('photo-status').textContent=message;
   if(state==='finished'){$('finish-title').textContent='相機未能開啟';$('finish-sub').textContent=message;}
 }
-function startPhotoCountdown(delay=0){
-  if(state!=='finished'||!camera.ready||takingPhoto)return;
-  if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;$('download-photo').hidden=true;}
-  photoGeneration++;photoJob={started:performance.now(),delay};
-  $('finish-title').textContent='定格！望鏡頭！';$('finish-sub').textContent='保持你的 pose，我們要拍照了！';
-  $('photo-status').textContent='倒數後拍一張，照片只留在這個頁面。';
-  $('cancel-photo').hidden=false;updateCameraUI();
-}
 async function takePhoto(){
   if(state!=='finished'||!camera.ready||document.hidden)return;
-  const token=++photoGeneration;photoJob=null;takingPhoto=true;
-  $('photo-count').hidden=true;$('cancel-photo').hidden=true;updateCameraUI();
+  const token=++photoGeneration;takingPhoto=true;
+  if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;$('download-photo').hidden=true;}
+  updateCameraUI();
   try{
     const label=new Date().toLocaleDateString('zh-HK',{timeZone:'Asia/Hong_Kong'});
     const blob=await camera.capture(document.createElement('canvas'),label);
@@ -290,7 +284,7 @@ async function takePhoto(){
     $('photo-flash').hidden=false;setTimeout(()=>$('photo-flash').hidden=true,220);
     $('finish-title').textContent='咔嚓！聖誕大合照！';$('finish-sub').textContent='可愛的 pose 留下來了，老師可以下載照片。';
     $('photo-status').textContent='照片未上傳。按「下載合照」儲存到此裝置；離開或重新開始會清除。';
-  }catch(_){$('photo-status').textContent='這次未拍成功。請等相機畫面出現，再按「3 秒後拍照」。';}
+  }catch(_){$('photo-status').textContent='這次未拍成功。請等相機畫面出現，再按「立即拍照」。';}
   finally{if(token===photoGeneration){takingPhoto=false;updateCameraUI();}}
 }
 async function fullscreen() {
@@ -316,8 +310,7 @@ $('enable-camera').onclick=enableCamera;$('disable-camera').onclick=()=>{autoPho
 function closeCameraSettings(){if(camera.pending){autoPhoto.cancel();camera.stop();}$('camera-dialog').close();}
 $('close-camera').onclick=closeCameraSettings;$('camera-done').onclick=closeCameraSettings;
 $('camera-dialog').addEventListener('cancel',()=>{if(camera.pending){autoPhoto.cancel();camera.stop();}});
-$('take-photo').onclick=()=>startPhotoCountdown(0);$('retake').onclick=()=>startPhotoCountdown(0);
-$('cancel-photo').onclick=()=>{autoPhoto.cancel();cancelPhoto();$('photo-status').textContent='已取消倒數，準備好可再拍。';};
+$('take-photo').onclick=takePhoto;$('retake').onclick=takePhoto;
 $('sound').onclick = async () => {
   beatEnabled = !beatEnabled;
   $('sound').setAttribute('aria-pressed',String(beatEnabled));
@@ -353,7 +346,7 @@ function frame(now) {
     if (state==='playing') scheduleTaps(time);
   }
   if(state==='playing'||state==='finished')autoPhoto.update({time,finished:state==='finished',visible:!document.hidden,hasPhoto:!!photoUrl});
-  const phase = ['playing','paused','countdown'].includes(state) ? movementFrame(ACTION_NOTES,time) : now/1000*8;
+  const phase = ['playing','paused','countdown'].includes(state) ? movementFrame(ACTION_NOTES,time) : now/1000*16;
   for (const toy of toys) {
     if (state==='finished' && toy.closest('.pose-lineup')) continue;
     sprite(toy,phase);
@@ -362,11 +355,7 @@ function frame(now) {
     const remain=Math.max(0,8-Math.floor((now-finishAt)/1000));
     $('hold-count').textContent=remain>0?'✦':'★';
     $('hold-label').textContent=photoUrl?'小舞者，合照完成！':remain>0?'保持你的 pose，笑一笑！':'小舞者，做得好！';
-    if(photoJob){
-      const countdown=photoCountdown((now-photoJob.started)/1000,photoJob.delay);
-      $('photo-count').hidden=false;$('photo-count').textContent=countdown.showNumber?String(countdown.seconds):'笑一笑！';
-      if(countdown.capture)takePhoto();
-    }else if(!photoUrl&&!takingPhoto&&!remain&&!autoPhoto.pending&&!camera.pending&&!autoPhoto.enabled){$('finish-title').textContent='聖誕小舞者，太棒了！';$('finish-sub').textContent='已取消自動拍照，仍可重拍或再跳一次。';}
+    if(!photoUrl&&!takingPhoto&&!remain&&!autoPhoto.pending&&!camera.pending&&!autoPhoto.enabled){$('finish-title').textContent='聖誕小舞者，太棒了！';$('finish-sub').textContent='可按立即拍照、重拍或再跳一次。';}
   }
   requestAnimationFrame(frame);
 }

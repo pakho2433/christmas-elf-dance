@@ -10,50 +10,47 @@ test('animation follows actual cue intervals instead of assuming a constant temp
   assert.equal(core.movementFrame(cues,.3),0);assert.equal(core.movementFrame(cues,.4),0);
   assert(Math.abs(core.movementFrame(cues,1.15)-4)<1e-9);assert.equal(core.movementFrame(cues,1.9),8);
 });
-test('the real chart preserves musical timing, a slow movement rate, and relative rather than fixed accents',()=>{
+test('every musical beat has a movement, with acoustic rather than fixed accents',()=>{
   const song=require('./assets/beats.json'),cues=core.actionNotes(song);
   assert.equal(song.beats.length,150);assert.equal(song.duration,75);
   assert(song.beats.includes(25.26));assert(song.beats.includes(32.26));
   assert(cues.some(c=>c.beatInBar===1&&c.accent==='secondary'));
   assert(cues.some(c=>c.beatInBar===2&&c.accent==='strong'));
   assert(cues.some(c=>c.beatInBar===4&&c.accent==='strong'));
-  for(let i=1;i<cues.length;i++){const gap=cues[i].time-cues[i-1].time;assert(gap>=.78&&gap<=1.68);}
+  assert.deepEqual(cues.map(c=>c.time),song.beats.filter(t=>t<64));
+  assert.deepEqual([...new Set(cues.map(c=>c.beatInBar))].sort(),[1,2,3,4]);
+  for(let i=1;i<cues.length;i++){const gap=cues[i].time-cues[i-1].time;assert(gap>=.40&&gap<=.65);}
   assert(cues.every(c=>c.time<64&&['strong','secondary'].includes(c.accent)));
 });
-test('pose prompt begins 11 seconds before the 75 second cut-off and has a full final countdown',()=>{
+test('pose prepares before the camera and never adds a countdown after it opens',()=>{
   assert.equal(core.DURATION,75);assert.equal(core.poseCue(63.99),null);
-  assert.equal(core.poseCue(64).title,'聖誕大合照！');assert.equal(core.poseCue(68).title,'選好你的 pose！');
-  assert.equal(core.poseCue(72).count,'3');assert.equal(core.poseCue(73).count,'2');assert.equal(core.poseCue(74).count,'1');
+  assert.equal(core.poseCue(64).title,'聖誕大合照！');assert.equal(core.poseCue(68).title,'望鏡頭，擺好 pose！');
+  for(const t of [68,70,72,73,74])assert(!/^\d+$/.test(core.poseCue(t).count));
 });
-test('automatic photo allows a two-second settle followed by a full three-second countdown',()=>{
-  assert.equal(core.photoCountdown(1.99).showNumber,false);assert.equal(core.photoCountdown(2).seconds,3);
-  assert.equal(core.photoCountdown(4.99).capture,false);assert.equal(core.photoCountdown(5).capture,true);
-  assert.equal(core.photoCountdown(2.99,0).capture,false);assert.equal(core.photoCountdown(3,0).capture,true);
-});
-test('the finale opens the camera automatically and waits for late permission and a real frame before countdown',async()=>{
+test('camera opens at 68 seconds and captures immediately at the end once a frame is ready',async()=>{
   let calls=0,allow;const countdowns=[];
   const camera={frameReady:false,start(){calls++;return new Promise(resolve=>allow=resolve);}};
-  const flow=new AutoPhotoSession(camera,{onCountdown:delay=>countdowns.push(delay)});
-  flow.update({time:63.9,finished:false,visible:true});assert.equal(calls,0);
-  flow.update({time:64,finished:false,visible:true});assert.equal(calls,1);
+  const flow=new AutoPhotoSession(camera,{onCapture:()=>countdowns.push('photo')});
+  flow.update({time:67.99,finished:false,visible:true});assert.equal(calls,0);
+  flow.update({time:68,finished:false,visible:true});assert.equal(calls,1);
   flow.update({time:70,finished:false,visible:true});assert.equal(calls,1);
   flow.update({time:75,finished:true,visible:true});assert.deepEqual(countdowns,[]);
   allow(true);await new Promise(setImmediate);
   flow.update({time:75,finished:true,visible:true});assert.deepEqual(countdowns,[]);
   camera.frameReady=true;flow.update({time:75,finished:true,visible:true});flow.update({time:75,finished:true,visible:true});
-  assert.deepEqual(countdowns,[2]);
+  assert.deepEqual(countdowns,['photo']);
 });
 test('automatic camera refusal is reported once and never starts a photo countdown',async()=>{
   let calls=0,errors=0,countdowns=0;
   const camera={frameReady:false,async start(){calls++;throw Object.assign(new Error('denied'),{name:'NotAllowedError'});}};
-  const flow=new AutoPhotoSession(camera,{onCountdown:()=>countdowns++,onError:()=>errors++});
-  flow.update({time:64,finished:false,visible:true});await new Promise(setImmediate);
+  const flow=new AutoPhotoSession(camera,{onCapture:()=>countdowns++,onError:()=>errors++});
+  flow.update({time:68,finished:false,visible:true});await new Promise(setImmediate);
   flow.update({time:75,finished:true,visible:true});flow.update({time:75,finished:true,visible:true});
   assert.equal(calls,1);assert.equal(errors,1);assert.equal(countdowns,0);
 });
 test('hidden pages, cancellation, and an existing photo prevent automatic capture',async()=>{
   let calls=0,countdowns=0;const camera={frameReady:true,async start(){calls++;}};
-  const flow=new AutoPhotoSession(camera,{onCountdown:()=>countdowns++});
+  const flow=new AutoPhotoSession(camera,{onCapture:()=>countdowns++});
   flow.update({time:75,finished:true,visible:false});assert.equal(calls,0);
   flow.update({time:75,finished:true,visible:true,hasPhoto:true});assert.equal(calls,0);
   flow.cancel();flow.update({time:75,finished:true,visible:true});assert.equal(calls,0);
@@ -84,5 +81,6 @@ test('capture requires a live camera frame and produces a mirrored framed JPEG',
   const ctx=new Proxy({},{get:(_,name)=>(...args)=>calls.push([name,...args]),set:()=>true});
   const canvas={getContext:()=>ctx,toBlob:(cb,type)=>{assert.equal(type,'image/jpeg');cb(new Blob(['test'],{type}));}};
   const blob=await s.camera.capture(canvas,'2/12/2026');assert.equal(blob.type,'image/jpeg');assert(canvas.width>1280&&canvas.height>720);
-  assert(calls.some(c=>c[0]==='scale'&&c[1]===-1));assert(calls.some(c=>c[0]==='drawImage'));s.camera.stop();
+  assert(calls.some(c=>c[0]==='scale'&&c[1]===-1));assert(calls.some(c=>c[0]==='drawImage'));
+  assert(calls.some(c=>c[0]==='ellipse'));assert(calls.some(c=>c[0]==='arc'));s.camera.stop();
 });
