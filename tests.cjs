@@ -31,12 +31,30 @@ test('the two selected songs have distinct sources, correct cut-offs and four ki
   for(const song of songs){
     const cues=core.actionNotes(song),timing=core.songTiming(song);
     assert.deepEqual([...new Set(cues.map(c=>c.kind))].sort(),['deer','santa','snowman','tree']);
-    assert.deepEqual(cues.flatMap(c=>song.beats.slice(c.beatIndex,c.beatIndex+c.holdBeats)),song.beats.filter(t=>t<timing.poseStart));
+    const covered=cues.flatMap(c=>song.beats.slice(c.beatIndex,c.beatIndex+c.holdBeats));
+    if(song.movementBeats===2){
+      const last=cues.at(-1);assert.deepEqual(covered,song.beats.slice(cues[0].beatIndex,last.beatIndex+last.holdBeats));
+      assert.equal(cues[0].beatInBar,1);assert(last.end<=timing.poseStart);
+    }else assert.deepEqual(covered,song.beats.filter(t=>t<timing.poseStart));
     const turns=cues.filter(c=>c.kind==='snowman');assert(turns.length>=4);
     for(const cue of turns){assert.equal(cue.holdBeats,4);assert.equal(cue.end,song.pulses[cue.beatIndex+4].time);assert(cue.end<timing.poseStart);}
     assert.equal(core.poseCue(timing.poseStart-.01,song),null);assert.equal(core.poseCue(timing.poseStart,song).title,'聖誕大合照！');
     assert.equal(core.poseCue(timing.cameraStart,song).title,'望鏡頭，擺好 pose！');
   }
+});
+
+test('second-song moves span two measured pulses and animate once over the full pair',()=>{
+  const song=require('./assets/songs.json')[1],cues=core.actionNotes(song);
+  assert.equal(song.movementBeats,2);
+  const ordinary=cues.filter(c=>c.kind!=='snowman');assert.equal(ordinary.length,47);
+  for(const cue of ordinary){
+    assert.equal(cue.holdBeats,2);assert.equal(cue.time,song.pulses[cue.beatIndex].time);
+    assert.equal(cue.end,song.pulses[cue.beatIndex+2].time);
+    const span=cue.end-cue.time;assert(span>=.9&&span<=.96);
+    assert(Math.abs(core.movementFrame([cue],cue.time+span/2)-4)<1e-8);
+    assert.equal(core.movementFrame([cue],cue.end),8);
+  }
+  for(let i=1;i<cues.length;i++)assert.equal(cues[i].beatIndex,cues[i-1].beatIndex+cues[i-1].holdBeats);
 });
 
 test('a long cue makes one continuous complete turn across four beats',()=>{

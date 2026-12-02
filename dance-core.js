@@ -11,7 +11,7 @@
   function movementFrame(cues,time){
     const i=indexAt(cues,time);if(i<0)return 0;
     if(cues[i].kind==='snowman')return longCueState(cues[i],time).progress*16;
-    const start=cues[i].time,end=cues[i+1]?.time??start+.5;
+    const start=cues[i].time,end=cues[i].holdBeats===2?cues[i].end:cues[i+1]?.time??start+.5;
     return i*8+Math.min(1,Math.max(0,(time-start)/(end-start)))*8;
   }
   function longCueState(cue,time){const progress=Math.max(0,Math.min(1,(time-cue.time)/(cue.end-cue.time)));return {active:cue.kind==='snowman'&&time>=cue.time&&time<cue.end,progress,beat:Math.min(cue.holdBeats,Math.floor(progress*cue.holdBeats)+1)};}

@@ -41,6 +41,11 @@ function selectSong(id){
   document.querySelectorAll('[data-song-id]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.songId===id)));
   $('selected-song-title').textContent=chosen.title+(id==='dance-1'?' · SNOWFLAKES OF PAPER':' · 聖誕小舞會');
   $('selected-song-range').textContent=`♫ 原曲 0:00–${formatTime(DURATION)}`;
+  const paired=chosen.movementBeats===2;
+  $('session-rhythm').textContent=paired?'跟原曲強弱 · 兩拍一個動作':'跟原曲強弱 · 四拍都動起來';
+  $('rhythm-heading').textContent=paired?'♫ 跟音樂強弱・兩拍一個動作':'♫ 跟音樂強弱・每拍都做';
+  $('movement-help').textContent=paired?'每兩拍做一個動作，慢慢來；雪人長條仍持續四拍轉一圈。':'一般拍子每拍做動作；見到雪人長條，持續四拍慢慢轉一圈。';
+  $('practice-rhythm').textContent=paired?'每兩拍做一個動作；雪人長拍持續四拍，慢慢轉一圈！':'一般動作四拍全做；雪人長拍持續四拍，慢慢轉一圈！';
   $('game-song-title').textContent=`${chosen.title} · 跟著音樂，一起動起來`;
   $('duration-label').textContent=`/ ${formatTime(DURATION)}`;
   $('camera-timing').textContent=`${formatTime(CAMERA_START)} 自動開鏡頭 · ${formatTime(DURATION)} 直接拍照 · 聖誕畫框`;
@@ -231,7 +236,7 @@ function updateGame(time) {
   $('turn-beat').textContent=String(turn.beat);
   if(holding)$('lane-tip').textContent='長拍持續四拍 · 慢慢轉一圈';
   const pulse=PULSES[Math.max(0,index)];
-  $('beat-call').textContent=holding?'長拍 · 慢慢轉，長條完就停！':on?`${currentCue.accent==='strong'?'重拍 · 有力做':'副拍 · 輕輕做'}`:'保持姿勢，聽下一個拍子';
+  $('beat-call').textContent=holding?'長拍 · 慢慢轉，長條完就停！':on?`${currentCue.accent==='strong'?'重拍 · 有力做':'副拍 · 輕輕做'}`:selectedSong.movementBeats===2?'保持姿勢，等下一組兩拍':'保持姿勢，聽下一個拍子';
   $('target').dataset.accent=holding?'long':currentCue.accent;
   $('target').classList.toggle('flash',on);
   dots.forEach((d,i) => {d.classList.toggle('on',index>=0&&i===pulse.beatInBar-1);d.classList.toggle('action-beat',on&&i===pulse.beatInBar-1);d.classList.toggle('long-beat',holding);});
@@ -371,10 +376,11 @@ function frame(now) {
     if (state==='playing') scheduleTaps(time);
   }
   if(state==='playing'||state==='finished')autoPhoto.update({time,finished:state==='finished',visible:!document.hidden,hasPhoto:!!photoUrl});
-  const phase = ['playing','paused','countdown'].includes(state) ? movementFrame(ACTION_NOTES,time) : now/1000*16;
+  const pulseRate=(selectedSong.estimatedBpm??120)/60,snowmanRate=4*pulseRate;
+  const phase = ['playing','paused','countdown'].includes(state) ? movementFrame(ACTION_NOTES,time) : now/1000*8*pulseRate/(selectedSong.movementBeats??1);
   for (const toy of toys) {
     if (state==='finished' && toy.closest('.pose-lineup')) continue;
-    sprite(toy,toy.dataset.toy==='snowman'&&!(toy.id==='hero'&&['playing','paused'].includes(state))?now/1000*8:phase);
+    sprite(toy,toy.dataset.toy==='snowman'&&!(toy.id==='hero'&&['playing','paused'].includes(state))?now/1000*snowmanRate:phase);
   }
   if (state==='finished') {
     const remain=Math.max(0,8-Math.floor((now-finishAt)/1000));
