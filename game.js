@@ -29,6 +29,8 @@ dots.forEach((dot,i)=>{dot.textContent=String(i+1);});
 const schoolFrame = new Image();schoolFrame.src=asset('assets/school-christmas-frame.png');
 const camera = new window.DanceCamera.Camera({frameImage:schoolFrame,mediaDevices:navigator.mediaDevices,videos:[$('camera-preview'),$('camera-live'),$('pose-camera-preview')],onChange:updateCameraUI});
 const autoPhoto = new window.DanceCamera.AutoPhotoSession(camera,{onCapture:takePhoto,onError:cameraError,onChange:updateCameraUI});
+schoolFrame.addEventListener('load',updateCameraUI);
+for(const video of camera.videos)video.addEventListener('loadeddata',updateCameraUI);
 
 function selectSong(id){
   if(state!=='welcome')return;
@@ -48,8 +50,8 @@ function selectSong(id){
   $('practice-rhythm').textContent=paired?'每兩拍做一個動作；雪人長拍持續四拍，慢慢轉一圈！':'一般動作四拍全做；雪人長拍持續四拍，慢慢轉一圈！';
   $('game-song-title').textContent=`${chosen.title} · 跟著音樂，一起動起來`;
   $('duration-label').textContent=`/ ${formatTime(Math.ceil(DURATION))}`;
-  $('camera-timing').textContent=`${formatTime(Math.ceil(CAMERA_START))} 自動開鏡頭 · ${formatTime(Math.ceil(DURATION))} 直接拍照 · 聖誕畫框`;
-  $('camera-dialog-title').textContent=`${formatTime(Math.ceil(CAMERA_START))} 自動開鏡頭 · 直接拍大合照`;
+  $('camera-timing').textContent=`開始前開好鏡頭 · ${formatTime(Math.ceil(CAMERA_START))} 顯示合照畫面 · 音樂結束直接拍照`;
+  $('camera-dialog-title').textContent='先開好鏡頭 · 音樂一路跳到自動合照';
   updateCameraUI();
 }
 function sprite(el, frame) {
@@ -99,11 +101,11 @@ function error(message) {
   $('error').textContent = message; $('error').hidden = false;
   clearTimeout(error.timer); error.timer = setTimeout(() => $('error').hidden = true, 6500);
 }
-function showWelcome() {
+function showWelcome({keepCamera=false}={}) {
   cameraStartCheck=false;generation++;
   clearInterval(countTimer); clearTimeout(cutoffTimer);
   song.pause(); song.currentTime = 0; stopTaps();
-  autoPhoto.cancel();clearPhoto(); camera.stop();
+  autoPhoto.cancel();clearPhoto();if(!keepCamera)camera.stop();
   $('countdown').hidden = true; $('paused').hidden = true; $('pause').hidden = true;
   if ($('practice').open) $('practice').close();
   if ($('camera-dialog').open) $('camera-dialog').close();
@@ -113,18 +115,21 @@ function showWelcome() {
 }
 function start() {
   if (['countdown','playing','camera-check','starting'].includes(state)) return;
-  showWelcome();
+  showWelcome({keepCamera:camera.frameReady});
   cameraFailureMessage='';cameraStartCheck=true;state='camera-check';
   updateCameraUI();$('camera-dialog').showModal();
+  autoPhoto.reset(CAMERA_START);void autoPhoto.prepare();
 }
 async function beginDance() {
-  if(state!=='camera-check'||camera.pending)return;
+  if(state!=='camera-check'||camera.pending||!camera.frameReady)return;
   state='starting';const startGeneration=generation;
   try { await unlockAudio(); } catch (_) { /* The music can still play without extra taps. */ }
   if(state!=='starting'||generation!==startGeneration)return;
+  if(!autoPhoto.usePrepared(CAMERA_START)){state='camera-check';updateCameraUI();return;}
   cameraStartCheck=false;
   clearInterval(countTimer); clearTimeout(cutoffTimer); stopTaps();
-  cameraFailureMessage='';autoPhoto.cancel();clearPhoto();camera.stop();autoPhoto.reset(CAMERA_START);
+  // Keep the already-approved live stream: never reopen the camera over the music.
+  cameraFailureMessage='';clearPhoto();
   generation++;
   if ($('practice').open) $('practice').close();
   if ($('camera-dialog').open) $('camera-dialog').close();
@@ -222,6 +227,8 @@ function updateGame(time) {
   const currentCue=ACTION_NOTES[Math.max(0,cueIndex)],kind=currentCue.kind;
   $('game').classList.toggle('pose-mode',time>=POSE_START);
   $('pose-party').hidden=time<POSE_START;
+  const showPoseCamera=camera.ready&&time>=CAMERA_START;
+  $('pose-camera-preview').hidden=!showPoseCamera;$('pose-camera-frame').hidden=!showPoseCamera;
   $('pose-party').classList.toggle('camera-mode',time>=CAMERA_START);
   if (time < POSE_START) {
     updateAction(kind);
@@ -271,19 +278,20 @@ function updateCameraUI(){
   $('camera-readiness-help').hidden=!cameraStartCheck;
   $('camera-back').hidden=!cameraStartCheck;
   $('camera-done').textContent=cameraStartCheck?'相機準備好了，開始舞會 ▶':'準備好了';
-  $('camera-done').disabled=cameraStartCheck&&camera.pending;
+  $('camera-done').disabled=cameraStartCheck&&(camera.pending||!camera.frameReady);
   $('camera-done').classList.toggle('primary',cameraStartCheck);
   $('camera-done').classList.toggle('secondary',!cameraStartCheck);
   $('enable-camera').classList.toggle('primary',!cameraStartCheck);
   $('enable-camera').classList.toggle('secondary',cameraStartCheck);
-  $('camera-badge').textContent=ready?'相機已準備':camera.pending?'相機準備中':'結尾自動拍照';
+  $('camera-badge').textContent=ready?'相機已準備':camera.pending?'相機準備中':'開始前準備相機';
   $('camera-preview').hidden=!ready;$('camera-placeholder').hidden=ready;
-  $('pose-camera-preview').hidden=!ready;$('pose-camera-frame').hidden=!ready;
+  const showPoseCamera=ready&&song.currentTime>=CAMERA_START;
+  $('pose-camera-preview').hidden=!showPoseCamera;$('pose-camera-frame').hidden=!showPoseCamera;
   $('enable-camera').hidden=ready;$('enable-camera').disabled=camera.pending;
   $('enable-camera').textContent=camera.pending?'正在等候相機權限⋯':'預先測試相機';
   $('disable-camera').hidden=!ready&&!camera.pending;
-  $('camera-status').textContent=ready?`相機已準備；${formatTime(Math.ceil(CAMERA_START))} 開鏡頭，音樂結束直接拍照。`:camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':`${formatTime(Math.ceil(CAMERA_START))} 自動開啟相機，音樂結束直接拍照，不必先按這裡。首次使用仍需瀏覽器允許相機。`;
-  if(cameraStartCheck)$('camera-status').textContent=ready?'鏡頭已準備，確認全班都在畫面內，就可以開始舞會。':camera.pending?'正在測試相機。首次使用請在瀏覽器提示中允許相機。':'老師確認相機位置後即可開始；也可先按「預先測試相機」檢查畫面。';
+  $('camera-status').textContent=ready?`相機已準備，會保持連接直到音樂結束直接拍照。`:camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':`開始音樂前會先開好相機，保持連接到歌曲結束直接拍照。首次使用仍需瀏覽器允許相機。`;
+  if(cameraStartCheck)$('camera-status').textContent=ready?'鏡頭已準備，確認全班都在畫面內，就可以開始舞會。':camera.pending?'正在測試相機。首次使用請在瀏覽器提示中允許相機。':'請先允許相機並等候實際畫面；鏡頭準備好後才可開始音樂。';
   if(cameraFailureMessage)$('camera-status').textContent=cameraFailureMessage;
   $('camera-live').hidden=!ready||!!photoUrl;
   $('pose-lineup').hidden=ready||!!photoUrl;
@@ -302,7 +310,7 @@ function clearPhoto(){
   if(photoUrl)URL.revokeObjectURL(photoUrl);
   photoUrl=null;$('photo-result').removeAttribute('src');$('download-photo').removeAttribute('href');
   $('download-photo').hidden=true;$('photo-flash').hidden=true;
-  $('photo-status').textContent=`${formatTime(Math.ceil(CAMERA_START))} 自動開啟相機，音樂結束後直接拍照，附上聖誕畫框。`;
+  $('photo-status').textContent=`開始前開好相機並保持連接，音樂結束直接拍照，附上聖誕畫框。`;
   updateCameraUI();
 }
 function openCameraSettings(){
@@ -383,7 +391,8 @@ document.addEventListener('keydown',e => {
 document.addEventListener('visibilitychange',() => {
   if (document.hidden && state === 'playing') pause();
   if (document.hidden && state === 'countdown') showWelcome();
-  if(document.hidden){cancelPhoto();autoPhoto.suspend();}
+  if(document.hidden&&!(cameraStartCheck&&camera.pending)){cancelPhoto();autoPhoto.suspend();}
+  if(!document.hidden&&cameraStartCheck&&!camera.ready&&!camera.pending&&!cameraFailureMessage)void enableCamera();
 });
 window.addEventListener('pagehide',()=>{autoPhoto.cancel();clearPhoto();camera.stop();});
 song.addEventListener('ended',finish);

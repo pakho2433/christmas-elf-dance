@@ -39,6 +39,10 @@
   class AutoPhotoSession {
     constructor(camera,{onCapture,onError=()=>{},onChange=()=>{}}){this.camera=camera;this.onCapture=onCapture;this.onError=onError;this.onChange=onChange;this.token=0;this.reset();}
     reset(cameraStart=68){this.cameraStart=cameraStart;this.token++;this.enabled=true;this.requested=false;this.pending=false;this.started=false;this.error=null;}
+    usePrepared(cameraStart){
+      if(this.camera.pending||!this.camera.frameReady)return false;
+      this.reset(cameraStart);this.requested=true;return true;
+    }
     async prepare(){
       if(!this.enabled||this.requested||this.error)return;
       const token=++this.token;this.requested=true;this.pending=true;this.onChange();

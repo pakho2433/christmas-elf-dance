@@ -129,6 +129,37 @@ function setup(getUserMedia){
   const frameImage={complete:true,naturalWidth:1536,naturalHeight:1024};
   return {track,stream,video,frameImage,camera:new Camera({mediaDevices:{getUserMedia:getUserMedia||(()=>Promise.resolve(stream))},videos:[video],frameImage})};
 }
+
+test('all songs reuse one preflight camera stream through music, preview and automatic capture',async()=>{
+  for(const song of require('./assets/songs.json')){
+    const s=setup();let requests=0,captures=0;
+    s.camera.mediaDevices.getUserMedia=async()=>{requests++;return s.stream;};
+    const flow=new AutoPhotoSession(s.camera,{onCapture:()=>captures++});flow.reset(core.songTiming(song).cameraStart);
+    await flow.prepare();const original=s.video.srcObject;
+    assert.equal(flow.usePrepared(core.songTiming(song).cameraStart),true);
+    for(const time of [0,30,song.duration-10,core.songTiming(song).cameraStart,song.duration-.01]){
+      flow.update({time,finished:false,visible:true});assert.equal(s.video.srcObject,original);assert.equal(s.track.readyState,'live');assert.equal(captures,0);
+    }
+    flow.update({time:song.duration,finished:true,visible:true});flow.update({time:song.duration,finished:true,visible:true});
+    assert.equal(requests,1);assert.equal(captures,1);assert.equal(s.video.srcObject,original);s.camera.stop();
+  }
+});
+
+test('a pending permission, missing camera frame or unloaded frame artwork cannot arm a music session',async()=>{
+  let allow;const s=setup(()=>new Promise(resolve=>allow=resolve));
+  const flow=new AutoPhotoSession(s.camera,{onCapture(){}});const pending=flow.prepare();
+  assert.equal(flow.usePrepared(68),false);allow(s.stream);await pending;
+  s.video.readyState=0;assert.equal(flow.usePrepared(68),false);
+  s.video.readyState=2;s.frameImage.complete=false;assert.equal(flow.usePrepared(68),false);
+  s.frameImage.complete=true;assert.equal(flow.usePrepared(68),true);s.camera.stop();
+});
+
+test('a camera lost during a prepared song never triggers another permission prompt over the music',async()=>{
+  const s=setup();let requests=0,captures=0;s.camera.mediaDevices.getUserMedia=async()=>{requests++;return s.stream;};
+  const flow=new AutoPhotoSession(s.camera,{onCapture:()=>captures++});await flow.prepare();assert(flow.usePrepared(68));
+  s.camera.stop();flow.update({time:68,finished:false,visible:true});flow.update({time:75,finished:true,visible:true});
+  assert.equal(requests,1);assert.equal(captures,0);
+});
 test('camera asks for video only and releases the stream on stop',async()=>{
   let constraints;const s=setup();s.camera.mediaDevices.getUserMedia=async options=>{constraints=options;return s.stream;};
   await s.camera.start();assert.equal(constraints.audio,false);assert.equal(s.camera.ready,true);assert.equal(s.video.srcObject,s.stream);
