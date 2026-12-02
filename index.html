@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103b36"><title>聖誕精靈小舞會</title><link rel="icon" href="assets/tree.webp"><link rel="stylesheet" href="style.css?v=20261202-accents1"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103b36"><title>聖誕精靈小舞會</title><link rel="icon" href="assets/tree.webp"><link rel="stylesheet" href="style.css?v=20261202-accents2"></head>
 <body>
 <div class="winter" aria-hidden="true"><div class="moon"></div><div class="stars"></div><div class="forest back"></div><div class="forest front"></div><div class="snowbank"></div><div id="snow"></div></div>
 <header><a class="brand" href="#" id="brand"><span class="brand-icon">✦</span><span>聖誕精靈小舞會<small>CHRISTMAS LITTLE DANCE</small></span></a><div class="toolbar"><span class="session-tag">跟原曲強弱 · 慢慢做動作</span><button class="icon-btn" id="camera-setup" aria-label="拍照設定">📷 <span id="camera-badge">拍照設定</span></button><button class="icon-btn" id="sound" aria-label="關閉節拍聲" aria-pressed="true" title="節拍聲">♫ <span>節拍聲開</span></button><button class="icon-btn" id="fullscreen" title="全螢幕投影" aria-label="全螢幕投影">⛶ <span>全螢幕</span></button><button class="icon-btn" id="pause" hidden>Ⅱ 暫停</button></div></header>
@@ -13,7 +13,7 @@
     <button class="friend tree" data-practice="tree"><span class="friend-number">舉・手・搖</span><span class="toy" data-toy="tree" role="img" aria-label="聖誕樹舉手搖擺動畫"></span><span class="friend-name">聖誕樹</span><strong>舉手搖搖</strong><span class="friend-desc">雙手舉高，身體左右搖</span><span class="practice-link">點我看示範 <i>♫</i></span></button>
   </div>
   <div class="how-to"><span class="mini-ring">♪</span><p><b>聽原曲的重拍、副拍：</b>重拍有力做，副拍輕輕做。<small>動作約每兩拍一次，跟著音樂重音走；兩個動作之間保持姿勢。</small></p></div>
-  <div class="accent-keys"><span class="accent-key"><b>重</b> 金色：重拍</span><span class="accent-key secondary"><b>副</b> 綠色：副拍</span></div><div class="start-row"><button class="primary" id="start">開始小舞會 <span>▶</span></button><button class="secondary" id="lesson">先練習動作</button></div><p class="teacher-note">老師小提示：先留出活動空間，再拿好小樂器。可站著或坐著跟做。</p>
+  <div class="accent-keys"><span class="accent-key"><b>重</b> 金色：重拍</span><span class="accent-key soft"><b>副</b> 綠色：副拍</span></div><div class="start-row"><button class="primary" id="start">開始小舞會 <span>▶</span></button><button class="secondary" id="lesson">先練習動作</button></div><p class="teacher-note">老師小提示：先留出活動空間，再拿好小樂器。可站著或坐著跟做。</p>
 </section>
 <section id="game" class="screen game" hidden>
  <div class="game-top"><span class="eyebrow">跟著音樂，一起動起來</span><span class="clock"><b id="clock">0:00</b> <span>/ 1:15</span></span></div>
@@ -30,5 +30,5 @@
 <dialog id="camera-dialog"><button class="close" id="close-camera" aria-label="關閉拍照設定">×</button><div class="eyebrow">老師專用 · 結尾拍大合照</div><h2>讓可愛的 pose 留下來！</h2><video id="camera-preview" autoplay muted playsinline aria-label="拍照設定相機預覽" hidden></video><div class="camera-placeholder" id="camera-placeholder">📷</div><p id="camera-status" role="status">先把鏡頭對準全班，再按「開啟相機」。</p><label class="auto-photo-setting"><input type="checkbox" id="auto-photo" checked> 歌曲結束後，倒數自動拍一張</label><p class="camera-privacy">只使用相機，不使用咪高峰。照片只保留在此裝置的頁面中，按「下載合照」才會儲存，不會上傳。</p><div class="camera-actions"><button class="primary" id="enable-camera">開啟相機</button><button class="secondary" id="disable-camera" hidden>關閉相機</button><button class="secondary" id="camera-done">準備好了</button></div></dialog>
 <div class="error-toast" id="error" role="alert" hidden></div>
 <audio id="music" preload="auto" src="assets/snowflakes-75s.mp3"></audio>
-<script src="assets/beats.js?v=20261202-accents1"></script><script src="dance-core.js?v=20261202-accents1"></script><script src="camera.js?v=20261202-accents1"></script><script src="game.js?v=20261202-accents1"></script>
+<script src="assets/beats.js?v=20261202-accents2"></script><script src="dance-core.js?v=20261202-accents2"></script><script src="camera.js?v=20261202-accents2"></script><script src="game.js?v=20261202-accents2"></script>
 </body></html>
