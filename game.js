@@ -232,6 +232,7 @@ function updateCameraUI(){
   $('camera-live').hidden=!ready||!!photoUrl;
   $('pose-lineup').hidden=ready||!!photoUrl;
   $('photo-result').hidden=!photoUrl;
+  document.querySelector('.photo-frame-label').hidden=!!photoUrl;
   $('take-photo').hidden=!ready||!!photoUrl||!!photoJob||takingPhoto;
   $('enable-finish-camera').hidden=ready||!!photoUrl;
   $('retake').hidden=!photoUrl||!ready;
