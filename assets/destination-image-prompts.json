@@ -1,0 +1,12 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "reference": "work/christmas-dance/dist/assets/school-christmas-frame.png",
+  "common": "Use case: illustration-story. Asset type: landscape 3:2 illustration for a children's Christmas dance game song-selection card. Reference image role: character identity and illustration style ONLY. Keep the same adorable mascots 演演 and 森森: short dark-brown-haired smiling boy and long dark-brown-haired smiling girl, round faces, rosy cheeks, light-blue collared school uniforms, red fluffy Santa hats, as in the supplied frame. Make both mascots prominent full-body in the foreground, happily celebrating Christmas together, with festive scarves, clean thick warm brown outlines, beautifully polished cute rounded storybook illustration, joyful Christmas lights and presents, warm cream/red/mint/gold palette. Background landmarks must be recognizable at small card size. Fill the whole image; no border, no frame, no lettering, no text, no school name, no watermark. Keep both faces away from outer edges. This is a new scene, not a photo-frame edit. Scene: ",
+  "scenes": {
+    "uk": "England Christmas in London: Big Ben / Elizabeth Tower and Westminster buildings in the background, iconic red double-decker bus to one side, a decorated glowing Christmas tree, lightly snowy street, cozy golden Christmas evening. Boy and girl waving and holding small wrapped Christmas gifts. Clearly an English Christmas setting.",
+    "shanghai": "Shanghai Christmas: iconic Oriental Pearl Tower, Shanghai Tower and the Bund waterfront buildings across the Huangpu river, decorated Christmas tree and red/gold festive lights reflected in the water. Boy and girl playfully dancing on the promenade holding tiny jingle bells, magical cool-blue evening and warm festive illumination. Clearly Shanghai, not London or Hong Kong.",
+    "hongkong": "Hong Kong Christmas: Victoria Harbour with Hong Kong Island skyline, recognizable Bank of China Tower and IFC, a green-and-white Star Ferry crossing the harbour, large decorated Christmas tree and sparkling festive lights along the promenade. Boy and girl cheering with raised arms beside Christmas gift boxes. Clear cozy subtropical Christmas night, no snow on ground. Clearly Hong Kong, not Shanghai or London."
+  },
+  "transparent_background": false,
+  "prompt_composition": "common + scenes[destination]"
+}
