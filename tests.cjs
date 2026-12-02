@@ -1,18 +1,29 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const core=require('./dance-core.js'),{Camera}=require('./camera.js');
-test('4/4 chart contains only beats 1 and 3, and stops before the pose section',()=>{
-  const beats=Array.from({length:150},(_,i)=>.16+i*.5),notes=core.actionNotes(beats);
-  assert.equal(notes.length,64);assert(notes.every(n=>n.beatIndex%2===0&&n.time<64));
-  assert(Math.abs(notes[1].time-notes[0].time-1)<1e-9);assert.equal(notes[7].kind,'santa');assert.equal(notes[8].kind,'deer');assert.equal(notes[16].kind,'tree');
+test('movement follows the authored acoustic accents, including beats 2 and 4, and stops for the pose',()=>{
+  const cues=[{time:.14,beatIndex:0,accent:'strong'},{time:1.14,beatIndex:2,accent:'secondary'},{time:2.64,beatIndex:5,accent:'strong'},{time:64.1,beatIndex:128}];
+  assert.deepEqual(core.actionNotes({cues}),cues.slice(0,3));
+  assert.throws(()=>core.actionNotes({beats:[0,1,2]}),/accent-aligned/);
+});
+test('animation follows actual cue intervals instead of assuming a constant tempo or index parity',()=>{
+  const cues=[{time:.4},{time:1.9},{time:2.9}];
+  assert.equal(core.movementFrame(cues,.3),0);assert.equal(core.movementFrame(cues,.4),0);
+  assert(Math.abs(core.movementFrame(cues,1.15)-4)<1e-9);assert.equal(core.movementFrame(cues,1.9),8);
+});
+test('the real chart preserves musical timing, a slow movement rate, and relative rather than fixed accents',()=>{
+  const song=require('./assets/beats.json'),cues=core.actionNotes(song);
+  assert.equal(song.beats.length,150);assert.equal(song.duration,75);
+  assert(song.beats.includes(25.26));assert(song.beats.includes(32.26));
+  assert(cues.some(c=>c.beatInBar===1&&c.accent==='secondary'));
+  assert(cues.some(c=>c.beatInBar===2&&c.accent==='strong'));
+  assert(cues.some(c=>c.beatInBar===4&&c.accent==='strong'));
+  for(let i=1;i<cues.length;i++){const gap=cues[i].time-cues[i-1].time;assert(gap>=.78&&gap<=1.68);}
+  assert(cues.every(c=>c.time<64&&['strong','secondary'].includes(c.accent)));
 });
 test('pose prompt begins 11 seconds before the 75 second cut-off and has a full final countdown',()=>{
   assert.equal(core.DURATION,75);assert.equal(core.poseCue(63.99),null);
   assert.equal(core.poseCue(64).title,'聖誕大合照！');assert.equal(core.poseCue(68).title,'選好你的 pose！');
   assert.equal(core.poseCue(72).count,'3');assert.equal(core.poseCue(73).count,'2');assert.equal(core.poseCue(74).count,'1');
-});
-test('a new character is not introduced for a fraction of a second just before the pose prompt',()=>{
-  const beats=Array.from({length:150},(_,i)=>.16+i*.497);
-  assert.equal(core.kindForBeat(128,beats),'deer');assert.equal(core.actionNotes(beats).at(-1).kind,'deer');
 });
 test('automatic photo allows a two-second settle followed by a full three-second countdown',()=>{
   assert.equal(core.photoCountdown(1.99).showNumber,false);assert.equal(core.photoCountdown(2).seconds,3);

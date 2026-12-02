@@ -5,9 +5,10 @@ const $ = id => document.getElementById(id);
 const song = $('music');
 const asset = path => window.LOCAL_ASSETS?.[path] ?? path;
 const DURATION = 75;
-const {POSE_START,actionNotes,poseCue,photoCountdown} = window.DanceCore;
+const {POSE_START,actionNotes,indexAt,movementFrame,poseCue,photoCountdown} = window.DanceCore;
 const BEATS = window.SONG.beats;
-const ACTION_NOTES = actionNotes(BEATS);
+const ACTION_NOTES = actionNotes(window.SONG);
+const PULSES = window.SONG.pulses;
 const KINDS = ['santa', 'deer', 'tree'];
 const FRIENDS = {
   santa: { name:'聖誕老人', action:'原地踏步', detail:'兩隻腳，輪流踏一踏', icon:'🎅' },
@@ -22,7 +23,7 @@ let generation = 0;
 let photoJob = null, photoGeneration = 0, photoUrl = null, takingPhoto = false;
 const toys = [...document.querySelectorAll('.toy')];
 const dots = [...document.querySelectorAll('.beat-dots i')];
-dots.forEach((dot,i)=>{dot.textContent=String(i+1);dot.classList.toggle('action-beat',i%2===0);});
+dots.forEach((dot,i)=>{dot.textContent=String(i+1);});
 const camera = new window.DanceCamera.Camera({mediaDevices:navigator.mediaDevices,videos:[$('camera-preview'),$('camera-live')],onChange:updateCameraUI});
 
 function sprite(el, frame) {
@@ -30,17 +31,8 @@ function sprite(el, frame) {
   el.style.setProperty('--bx', `${(frame % 4) * 100 / 3}%`);
   el.style.setProperty('--by', `${Math.floor(frame / 4) * 100 / 3}%`);
 }
-function kindAt(index) { return window.DanceCore.kindForBeat(index,BEATS); }
 function beatAt(time) {
-  let lo = 0, hi = BEATS.length;
-  while (lo < hi) { const m = (lo + hi) >> 1; if (BEATS[m] <= time) lo = m + 1; else hi = m; }
-  return lo - 1;
-}
-function beatPhase(time) {
-  const i = beatAt(time);
-  const a = i >= 0 ? BEATS[i] : BEATS[0] - .5;
-  const b = BEATS[i + 1] ?? a + .5;
-  return i + (time - a) / (b - a);
+  return indexAt(BEATS,time);
 }
 function screen(id) {
   for (const el of document.querySelectorAll('.screen')) el.hidden = el.id !== id;
@@ -53,25 +45,27 @@ async function unlockAudio() {
   context ??= new (window.AudioContext || window.webkitAudioContext)();
   if (context.state !== 'running') await context.resume();
 }
-function tap(when, accent) {
+function tap(when, cue) {
   if (!context || context.state !== 'running') return;
   const osc = context.createOscillator(), gain = context.createGain();
   osc.type = 'sine';
-  osc.frequency.setValueAtTime(accent ? 880 : 650, when);
-  osc.frequency.exponentialRampToValueAtTime(220, when + .035);
+  const strong=cue.accent==='strong';
+  osc.frequency.setValueAtTime(strong ? 170 : 580, when);
+  osc.frequency.exponentialRampToValueAtTime(strong ? 65 : 280, when + .055);
   gain.gain.setValueAtTime(0,when);
-  gain.gain.linearRampToValueAtTime(accent ? .16 : .11,when + .002);
-  gain.gain.exponentialRampToValueAtTime(.001,when + .055);
+  gain.gain.linearRampToValueAtTime((strong ? .20 : .085)*(.65+.35*cue.strength),when + .003);
+  gain.gain.exponentialRampToValueAtTime(.001,when + .085);
   osc.connect(gain); gain.connect(context.destination);
-  osc.start(when); osc.stop(when + .06); nodes.add(osc);
+  osc.start(when); osc.stop(when + .09); nodes.add(osc);
   osc.onended = () => { nodes.delete(osc); osc.disconnect(); gain.disconnect(); };
 }
 function scheduleTaps(time) {
   if (!beatEnabled || !context || song.paused) return;
-  let start = Math.max(0, beatAt(time));
-  for (let i = start; i < BEATS.length && BEATS[i] < time + .12; i++) {
-    if (i%2===0 && BEATS[i]<POSE_START && BEATS[i] >= time - .018 && !scheduled.has(i)) {
-      scheduled.add(i); tap(context.currentTime + Math.max(.001,BEATS[i] - time), i % 4 === 0);
+  let start = Math.max(0,indexAt(ACTION_NOTES,time));
+  for (let i = start; i < ACTION_NOTES.length && ACTION_NOTES[i].time < time + .12; i++) {
+    const cue=ACTION_NOTES[i];
+    if (cue.time >= time - .018 && !scheduled.has(i)) {
+      scheduled.add(i); tap(context.currentTime + Math.max(.001,cue.time - time),cue);
     }
   }
 }
@@ -171,9 +165,11 @@ function drawNotes(time) {
     let el = currentNotes.get(i);
     if (!el) {
       el = document.createElement('div'); el.className = 'note';
-      const kind = ACTION_NOTES[i].kind; el.dataset.kind = kind;
+      const cue=ACTION_NOTES[i],kind = cue.kind; el.dataset.kind = kind;el.dataset.accent=cue.accent;
       const im = document.createElement('img'); im.src = asset(`assets/${kind}.webp`); im.alt = FRIENDS[kind].action;
-      el.appendChild(im); $('notes').appendChild(el); currentNotes.set(i,el);
+      const label=document.createElement('span');label.className='accent-badge';label.textContent=cue.accent==='strong'?'重':'副';
+      el.setAttribute('aria-label',`${cue.accent==='strong'?'重拍':'副拍'}：${FRIENDS[kind].action}`);
+      el.append(im,label); $('notes').appendChild(el); currentNotes.set(i,el);
     }
     el.style.left = `${18 + delta / horizon * 82}%`;
     el.style.opacity = delta < -.15 ? String(Math.max(0,1+(delta+.15)/.3)) : '1';
@@ -181,18 +177,18 @@ function drawNotes(time) {
   for (const [i,el] of currentNotes) if (!visible.has(i)) { el.remove(); currentNotes.delete(i); }
 }
 function updateGame(time) {
-  const index = beatAt(time), kind = kindAt(index);
+  const index = beatAt(time),cueIndex=indexAt(ACTION_NOTES,time);
+  const currentCue=ACTION_NOTES[Math.max(0,cueIndex)],kind=currentCue.kind;
   $('game').classList.toggle('pose-mode',time>=POSE_START);
   $('pose-party').hidden=time<POSE_START;
   if (time < POSE_START) {
     updateAction(kind);
-    const nextIndex = (Math.floor(Math.max(0,index)/16)+1)*16;
-    const nextTime = BEATS[nextIndex];
-    if (nextTime && nextTime<POSE_START-2 && nextTime-time <= 2 && nextTime-time > 0) {
-      const f = FRIENDS[kindAt(nextIndex)];
+    const nextCue=ACTION_NOTES.find((cue,i)=>i>cueIndex&&cue.kind!==kind);
+    if (nextCue && nextCue.time-time <= 2 && nextCue.time-time > 0) {
+      const f = FRIENDS[nextCue.kind];
       $('next-cue').textContent = `下一個：${f.icon} ${f.action}`;
     } else $('next-cue').textContent = '看角色，跟著做！';
-    $('lane-tip').textContent = '1、2 做一次 · 3、4 再做一次';
+    $('lane-tip').textContent = '重拍有力做 · 副拍輕輕做';
   } else {
     const cue=poseCue(time);
     $('pose-title').textContent=cue.title;$('pose-detail').textContent=cue.detail;
@@ -201,12 +197,14 @@ function updateGame(time) {
   const displayTime = Math.max(0,time);
   $('clock').textContent = `${Math.floor(displayTime/60)}:${String(Math.floor(displayTime%60)).padStart(2,'0')}`;
   $('progress').style.width = `${Math.max(0,time)/75*100}%`;
-  const on = index >= 0 && index%2===0 && time<POSE_START && time-BEATS[index] < .23;
-  $('beat-call').textContent=index>=0?`${index%4+1} 拍 · ${index%2===0?'做動作':'保持，慢慢來'}`:'做動作，再保持';
+  const on = cueIndex >= 0 && time<POSE_START && time-currentCue.time < .25;
+  const pulse=PULSES[Math.max(0,index)];
+  $('beat-call').textContent=on?`${currentCue.accent==='strong'?'重拍 · 有力做':'副拍 · 輕輕做'}`:'保持姿勢，聽下一個拍子';
+  $('target').dataset.accent=currentCue.accent;
   $('target').classList.toggle('flash',on);
-  dots.forEach((d,i) => d.classList.toggle('on',i===(index%4+4)%4));
-  if (index !== lastBeat && index >= 0 && index%2===0 && time<POSE_START) {
-    lastBeat = index;
+  dots.forEach((d,i) => {d.classList.toggle('on',index>=0&&i===pulse.beatInBar-1);d.classList.toggle('action-beat',on&&i===pulse.beatInBar-1);});
+  if (cueIndex !== lastBeat && cueIndex >= 0 && time<POSE_START) {
+    lastBeat = cueIndex;
     $('hit-spark').classList.remove('pop');
     void $('hit-spark').offsetWidth;
     $('hit-spark').classList.add('pop');
@@ -352,7 +350,7 @@ function frame(now) {
     updateGame(time);
     if (state==='playing') scheduleTaps(time);
   }
-  const phase = ['playing','paused','countdown'].includes(state) ? beatPhase(time)*4 : now/1000*8;
+  const phase = ['playing','paused','countdown'].includes(state) ? movementFrame(ACTION_NOTES,time) : now/1000*8;
   for (const toy of toys) {
     if (state==='finished' && toy.closest('.pose-lineup')) continue;
     sprite(toy,phase);
