@@ -1,5 +1,5 @@
 const test=require('node:test'),assert=require('node:assert/strict');
-const core=require('./dance-core.js'),{Camera}=require('./camera.js');
+const core=require('./dance-core.js'),{Camera,AutoPhotoSession}=require('./camera.js');
 test('movement follows the authored acoustic accents, including beats 2 and 4, and stops for the pose',()=>{
   const cues=[{time:.14,beatIndex:0,accent:'strong'},{time:1.14,beatIndex:2,accent:'secondary'},{time:2.64,beatIndex:5,accent:'strong'},{time:64.1,beatIndex:128}];
   assert.deepEqual(core.actionNotes({cues}),cues.slice(0,3));
@@ -29,6 +29,35 @@ test('automatic photo allows a two-second settle followed by a full three-second
   assert.equal(core.photoCountdown(1.99).showNumber,false);assert.equal(core.photoCountdown(2).seconds,3);
   assert.equal(core.photoCountdown(4.99).capture,false);assert.equal(core.photoCountdown(5).capture,true);
   assert.equal(core.photoCountdown(2.99,0).capture,false);assert.equal(core.photoCountdown(3,0).capture,true);
+});
+test('the finale opens the camera automatically and waits for late permission and a real frame before countdown',async()=>{
+  let calls=0,allow;const countdowns=[];
+  const camera={frameReady:false,start(){calls++;return new Promise(resolve=>allow=resolve);}};
+  const flow=new AutoPhotoSession(camera,{onCountdown:delay=>countdowns.push(delay)});
+  flow.update({time:63.9,finished:false,visible:true});assert.equal(calls,0);
+  flow.update({time:64,finished:false,visible:true});assert.equal(calls,1);
+  flow.update({time:70,finished:false,visible:true});assert.equal(calls,1);
+  flow.update({time:75,finished:true,visible:true});assert.deepEqual(countdowns,[]);
+  allow(true);await new Promise(setImmediate);
+  flow.update({time:75,finished:true,visible:true});assert.deepEqual(countdowns,[]);
+  camera.frameReady=true;flow.update({time:75,finished:true,visible:true});flow.update({time:75,finished:true,visible:true});
+  assert.deepEqual(countdowns,[2]);
+});
+test('automatic camera refusal is reported once and never starts a photo countdown',async()=>{
+  let calls=0,errors=0,countdowns=0;
+  const camera={frameReady:false,async start(){calls++;throw Object.assign(new Error('denied'),{name:'NotAllowedError'});}};
+  const flow=new AutoPhotoSession(camera,{onCountdown:()=>countdowns++,onError:()=>errors++});
+  flow.update({time:64,finished:false,visible:true});await new Promise(setImmediate);
+  flow.update({time:75,finished:true,visible:true});flow.update({time:75,finished:true,visible:true});
+  assert.equal(calls,1);assert.equal(errors,1);assert.equal(countdowns,0);
+});
+test('hidden pages, cancellation, and an existing photo prevent automatic capture',async()=>{
+  let calls=0,countdowns=0;const camera={frameReady:true,async start(){calls++;}};
+  const flow=new AutoPhotoSession(camera,{onCountdown:()=>countdowns++});
+  flow.update({time:75,finished:true,visible:false});assert.equal(calls,0);
+  flow.update({time:75,finished:true,visible:true,hasPhoto:true});assert.equal(calls,0);
+  flow.cancel();flow.update({time:75,finished:true,visible:true});assert.equal(calls,0);
+  assert.equal(countdowns,0);
 });
 function setup(getUserMedia){
   const track={readyState:'live',stop(){this.readyState='ended';},addEventListener(){}};

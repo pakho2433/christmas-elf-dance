@@ -3,6 +3,7 @@
   class Camera {
     constructor({mediaDevices,videos,onChange=()=>{}}){this.mediaDevices=mediaDevices;this.videos=videos;this.onChange=onChange;this.stream=null;this.generation=0;this.pending=false;}
     get ready(){return !!this.stream?.getVideoTracks().some(track=>track.readyState==='live');}
+    get frameReady(){return this.ready&&this.videos.some(v=>v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0);}
     async start(){
       if(this.ready)return true;
       if(this.pending)return false;
@@ -33,5 +34,23 @@
       return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Photo encoding failed')),'image/jpeg',.94));
     }
   }
-  return {Camera};
+  class AutoPhotoSession {
+    constructor(camera,{onCountdown,onError=()=>{},onChange=()=>{}}){this.camera=camera;this.onCountdown=onCountdown;this.onError=onError;this.onChange=onChange;this.token=0;this.reset();}
+    reset(){this.token++;this.enabled=true;this.requested=false;this.pending=false;this.started=false;this.error=null;}
+    async prepare(){
+      if(!this.enabled||this.requested||this.error)return;
+      const token=++this.token;this.requested=true;this.pending=true;this.onChange();
+      try{await this.camera.start();}
+      catch(error){if(token===this.token){this.error=error;this.onError(error);}}
+      finally{if(token===this.token){this.pending=false;this.onChange();}}
+    }
+    update({time,finished,visible,hasPhoto}){
+      if(!this.enabled||!visible||hasPhoto||this.error||(!finished&&time<64))return;
+      if(!this.requested)void this.prepare();
+      if(finished&&!this.pending&&this.camera.frameReady&&!this.started){this.started=true;this.onCountdown(2);}
+    }
+    cancel(){this.token++;this.enabled=false;this.pending=false;}
+    suspend(){this.token++;this.pending=false;this.requested=false;this.started=false;this.camera.stop();}
+  }
+  return {Camera,AutoPhotoSession};
 });
