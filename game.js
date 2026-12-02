@@ -25,7 +25,8 @@ let cameraFailureMessage='';
 const toys = [...document.querySelectorAll('.toy')];
 const dots = [...document.querySelectorAll('.beat-dots i')];
 dots.forEach((dot,i)=>{dot.textContent=String(i+1);});
-const camera = new window.DanceCamera.Camera({mediaDevices:navigator.mediaDevices,videos:[$('camera-preview'),$('camera-live'),$('pose-camera-preview')],onChange:updateCameraUI});
+const schoolFrame = new Image();schoolFrame.src=asset('assets/school-christmas-frame.png');
+const camera = new window.DanceCamera.Camera({frameImage:schoolFrame,mediaDevices:navigator.mediaDevices,videos:[$('camera-preview'),$('camera-live'),$('pose-camera-preview')],onChange:updateCameraUI});
 const autoPhoto = new window.DanceCamera.AutoPhotoSession(camera,{onCapture:takePhoto,onError:cameraError,onChange:updateCameraUI});
 
 function sprite(el, frame) {
@@ -237,7 +238,6 @@ function updateCameraUI(){
   $('camera-live').hidden=!ready||!!photoUrl;
   $('pose-lineup').hidden=ready||!!photoUrl;
   $('photo-result').hidden=!photoUrl;
-  document.querySelector('.photo-frame-label').hidden=!!photoUrl;
   $('festive-overlay').hidden=!!photoUrl;
   $('take-photo').hidden=!ready||!!photoUrl||takingPhoto;
   $('enable-finish-camera').hidden=ready||!!photoUrl;
@@ -276,8 +276,7 @@ async function takePhoto(){
   if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;$('download-photo').hidden=true;}
   updateCameraUI();
   try{
-    const label=new Date().toLocaleDateString('zh-HK',{timeZone:'Asia/Hong_Kong'});
-    const blob=await camera.capture(document.createElement('canvas'),label);
+    const blob=await camera.capture(document.createElement('canvas'));
     if(token!==photoGeneration||state!=='finished'||document.hidden)return;
     photoUrl=URL.createObjectURL(blob);$('photo-result').src=photoUrl;
     $('download-photo').href=photoUrl;$('download-photo').hidden=false;

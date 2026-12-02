@@ -60,7 +60,8 @@ function setup(getUserMedia){
   const track={readyState:'live',stop(){this.readyState='ended';},addEventListener(){}};
   const stream={getTracks:()=>[track],getVideoTracks:()=>[track]};
   const video={srcObject:null,readyState:2,videoWidth:1280,videoHeight:720,async play(){},pause(){}};
-  return {track,stream,video,camera:new Camera({mediaDevices:{getUserMedia:getUserMedia||(()=>Promise.resolve(stream))},videos:[video]})};
+  const frameImage={complete:true,naturalWidth:1536,naturalHeight:1024};
+  return {track,stream,video,frameImage,camera:new Camera({mediaDevices:{getUserMedia:getUserMedia||(()=>Promise.resolve(stream))},videos:[video],frameImage})};
 }
 test('camera asks for video only and releases the stream on stop',async()=>{
   let constraints;const s=setup();s.camera.mediaDevices.getUserMedia=async options=>{constraints=options;return s.stream;};
@@ -82,5 +83,18 @@ test('capture requires a live camera frame and produces a mirrored framed JPEG',
   const canvas={getContext:()=>ctx,toBlob:(cb,type)=>{assert.equal(type,'image/jpeg');cb(new Blob(['test'],{type}));}};
   const blob=await s.camera.capture(canvas,'2/12/2026');assert.equal(blob.type,'image/jpeg');assert(canvas.width>1280&&canvas.height>720);
   assert(calls.some(c=>c[0]==='scale'&&c[1]===-1));assert(calls.some(c=>c[0]==='drawImage'));
-  assert(calls.some(c=>c[0]==='ellipse'));assert(calls.some(c=>c[0]==='arc'));s.camera.stop();
+  const draws=calls.filter(c=>c[0]==='drawImage');
+  assert.equal(draws.length,2);assert.equal(draws[0][1],s.video);assert.equal(draws[1][1],s.frameImage);
+  assert.equal(canvas.width,1536);assert.equal(canvas.height,1024);
+  assert(calls.findIndex(c=>c[0]==='restore')<calls.findIndex(c=>c[0]==='drawImage'&&c[1]===s.frameImage));s.camera.stop();
+});
+
+test('capture waits for school artwork and keeps a 4:3 camera image proportional',async()=>{
+  const s=setup();await s.camera.start();s.frameImage.complete=false;
+  assert.equal(s.camera.frameReady,false);assert.throws(()=>s.camera.capture({}),/School photo frame/);
+  s.frameImage.complete=true;s.video.videoWidth=640;s.video.videoHeight=480;
+  const calls=[],ctx=new Proxy({},{get:(_,name)=>(...args)=>calls.push([name,...args]),set:()=>true});
+  await s.camera.capture({getContext:()=>ctx,toBlob:cb=>cb(new Blob(['test']))});
+  const draw=calls.find(c=>c[0]==='drawImage'&&c[1]===s.video);
+  assert.equal(draw[4]/draw[5],4/3);assert(draw[4]<=1344&&draw[5]<=756);s.camera.stop();
 });
