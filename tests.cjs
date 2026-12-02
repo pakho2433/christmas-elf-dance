@@ -39,8 +39,8 @@ test('the three selected songs have distinct sources, correct endings and four k
     }else assert.deepEqual(covered,song.beats.filter(t=>t<timing.poseStart));
     const turns=cues.filter(c=>c.kind==='snowman');assert(turns.length>=4);
     for(const cue of turns){assert.equal(cue.holdBeats,4);assert.equal(cue.end,song.pulses[cue.beatIndex+4].time);assert(cue.end<timing.poseStart);}
-    assert.equal(core.poseCue(timing.poseStart-.01,song),null);assert.equal(core.poseCue(timing.poseStart,song).title,'聖誕大合照！');
-    assert.equal(core.poseCue(timing.cameraStart,song).title,'望鏡頭，擺好 pose！');
+    assert.equal(core.poseCue(timing.freestyleStart-.01,song),null);assert.equal(core.poseCue(timing.freestyleStart,song).title,'Freestyle!');assert.equal(timing.duration-timing.freestyleStart,10);
+    assert.equal(core.poseCue(timing.cameraStart,song).title,'Freestyle!');
   }
 });
 
@@ -90,8 +90,8 @@ test('second song camera starts at 62 seconds and captures at its own 69-second 
 });
 test('pose prepares before the camera and never adds a countdown after it opens',()=>{
   assert.equal(core.DURATION,75);assert.equal(core.poseCue(63.99),null);
-  assert.equal(core.poseCue(64).title,'聖誕大合照！');assert.equal(core.poseCue(68).title,'望鏡頭，擺好 pose！');
-  for(const t of [68,70,72,73,74])assert(!/^\d+$/.test(core.poseCue(t).count));
+  assert.equal(core.poseCue(64.99),null);assert.equal(core.poseCue(65).title,'Freestyle!');assert.equal(core.poseCue(68).title,'Freestyle!');
+  for(const t of [68,70,72,73,74])assert.equal(core.poseCue(t).title,'Freestyle!');
 });
 test('camera opens at 68 seconds and captures immediately at the end once a frame is ready',async()=>{
   let calls=0,allow;const countdowns=[];
@@ -163,4 +163,26 @@ test('capture waits for school artwork and keeps a 4:3 camera image proportional
   await s.camera.capture({getContext:()=>ctx,toBlob:cb=>cb(new Blob(['test']))});
   const draw=calls.find(c=>c[0]==='drawImage'&&c[1]===s.video);
   assert.equal(draw[4]/draw[5],4/3);assert(draw[4]<=1344&&draw[5]<=756);s.camera.stop();
+});
+
+test('exposure feedback happens once after drawing, before JPEG encoding completes',async()=>{
+  const s=setup();await s.camera.start();let encode,exposures=0,draws=0;
+  const ctx=new Proxy({},{get:(_,name)=>()=>{if(name==='drawImage')draws++;},set:()=>true});
+  const pending=s.camera.capture({getContext:()=>ctx,toBlob:cb=>{assert.equal(exposures,1);encode=cb;}},()=>{assert.equal(draws,2);exposures++;});
+  assert.equal(exposures,1);encode(new Blob(['jpeg']));await pending;assert.equal(exposures,1);
+  s.camera.stop();assert.throws(()=>s.camera.capture({},()=>exposures++),/not ready/);assert.equal(exposures,1);
+});
+
+test('shutter schedules two brief clicks and releases audio nodes independently of rhythm',()=>{
+  const {shutter}=require('./photo-effects.js');let sources=[],disconnects=0;
+  const node=()=>({connect(){},disconnect(){disconnects++;}});
+  const context={state:'running',currentTime:12,sampleRate:48000,destination:{},
+    createBuffer:(_,size)=>({getChannelData:()=>new Float32Array(size)}),
+    createBufferSource(){const source={...node(),start(at){this.at=at;},stop(at){this.end=at;}};sources.push(source);return source;},
+    createGain:()=>({...node(),gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}}}),
+    createBiquadFilter:()=>({...node(),frequency:{},Q:{}})};
+  assert.equal(shutter(context),true);assert.equal(sources.length,2);
+  assert.equal(sources[0].at,12);assert.equal(sources[1].at,12.075);
+  for(const source of sources){assert(source.end-source.at<.08);source.onended();}assert.equal(disconnects,6);
+  assert.equal(shutter({...context,state:'suspended'}),false);assert.equal(sources.length,2);
 });

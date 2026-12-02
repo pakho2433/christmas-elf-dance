@@ -7,7 +7,7 @@ const asset = path => window.LOCAL_ASSETS?.[path] ?? path;
 const {songTiming,formatTime,actionNotes,indexAt,movementFrame,longCueState,poseCue} = window.DanceCore;
 const SONGS=window.SONGS;
 let selectedSong=SONGS[0];
-let {duration:DURATION,poseStart:POSE_START,cameraStart:CAMERA_START}=songTiming(selectedSong);
+let {duration:DURATION,freestyleStart:POSE_START,cameraStart:CAMERA_START}=songTiming(selectedSong);
 let BEATS=selectedSong.beats,ACTION_NOTES=actionNotes(selectedSong),PULSES=selectedSong.pulses;
 const KINDS = ['santa', 'deer', 'tree','snowman'];
 const FRIENDS = {
@@ -33,7 +33,7 @@ const autoPhoto = new window.DanceCamera.AutoPhotoSession(camera,{onCapture:take
 function selectSong(id){
   if(state!=='welcome')return;
   const chosen=SONGS.find(item=>item.id===id);if(!chosen)return;
-  selectedSong=chosen;({duration:DURATION,poseStart:POSE_START,cameraStart:CAMERA_START}=songTiming(chosen));
+  selectedSong=chosen;({duration:DURATION,freestyleStart:POSE_START,cameraStart:CAMERA_START}=songTiming(chosen));
   BEATS=chosen.beats;ACTION_NOTES=actionNotes(chosen);PULSES=chosen.pulses;
   cameraFailureMessage='';stopTaps();autoPhoto.cancel();clearPhoto();camera.stop();
   if(song.getAttribute('src')!==asset(chosen.audio)){song.src=asset(chosen.audio);song.load();}
@@ -225,7 +225,7 @@ function updateGame(time) {
   } else {
     const cue=poseCue(time,selectedSong);
     $('pose-title').textContent=cue.title;$('pose-detail').textContent=cue.detail;
-    $('pose-count').textContent=cue.count;$('pose-hint').textContent=cue.hint;
+    $('pose-hint').textContent=cue.hint;
   }
   const displayTime = Math.max(0,time);
   $('clock').textContent = formatTime(displayTime);
@@ -287,7 +287,6 @@ function clearPhoto(){
   updateCameraUI();
 }
 function openCameraSettings(){
-  if(state==='playing')pause();
   if(state==='finished'){autoPhoto.cancel();cancelPhoto();}
   updateCameraUI();$('camera-dialog').showModal();
 }
@@ -307,11 +306,15 @@ async function takePhoto(){
   if(photoUrl){URL.revokeObjectURL(photoUrl);photoUrl=null;$('download-photo').hidden=true;}
   updateCameraUI();
   try{
-    const blob=await camera.capture(document.createElement('canvas'));
+    const blob=await camera.capture(document.createElement('canvas'),()=>{
+      window.PhotoEffects.shutter(context);
+      const flash=$('photo-flash');clearTimeout(flash.timer);flash.hidden=false;
+      flash.style.animation='none';void flash.offsetWidth;flash.style.animation='';
+      flash.timer=setTimeout(()=>flash.hidden=true,320);
+    });
     if(token!==photoGeneration||state!=='finished'||document.hidden)return;
     photoUrl=URL.createObjectURL(blob);$('photo-result').src=photoUrl;
     $('download-photo').href=photoUrl;$('download-photo').hidden=false;
-    $('photo-flash').hidden=false;setTimeout(()=>$('photo-flash').hidden=true,220);
     $('finish-title').textContent='咔嚓！聖誕大合照！';$('finish-sub').textContent='可愛的 pose 留下來了，老師可以下載照片。';
     $('photo-status').textContent='照片未上傳。按「下載合照」儲存到此裝置；離開或重新開始會清除。';
   }catch(_){$('photo-status').textContent='這次未拍成功。請等相機畫面出現，再按「立即拍照」。';}

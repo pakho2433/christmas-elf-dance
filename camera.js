@@ -19,7 +19,7 @@
       }finally{if(generation===this.generation){this.pending=false;this.onChange();}}
     }
     stop(){this.generation++;this.pending=false;const stream=this.stream;this.stream=null;stream?.getTracks().forEach(t=>t.stop());this.videos.forEach(v=>{v.pause();v.srcObject=null;});this.onChange();}
-    capture(canvas){
+    capture(canvas,onExposure){
       const video=this.videos.find(v=>v.readyState>=2&&v.videoWidth>0&&v.videoHeight>0);
       if(!this.ready||!video)throw new Error('Camera frame is not ready');
       if(!this.frameImage?.complete||!this.frameImage.naturalWidth)throw new Error('School photo frame is not ready');
@@ -32,6 +32,7 @@
       ctx.save();ctx.translate(x+w,y);ctx.scale(-1,1);ctx.drawImage(video,0,0,w,h);ctx.restore();
       // The school lettering and mascots are painted after the mirrored camera image.
       ctx.drawImage(this.frameImage,0,0,1536,1024);
+      if(typeof onExposure==='function')onExposure();
       return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Photo encoding failed')),'image/jpeg',.94));
     }
   }
