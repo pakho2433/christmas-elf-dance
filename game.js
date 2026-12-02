@@ -4,16 +4,17 @@
 const $ = id => document.getElementById(id);
 const song = $('music');
 const asset = path => window.LOCAL_ASSETS?.[path] ?? path;
-const DURATION = 75;
-const {POSE_START,actionNotes,indexAt,movementFrame,poseCue} = window.DanceCore;
-const BEATS = window.SONG.beats;
-const ACTION_NOTES = actionNotes(window.SONG);
-const PULSES = window.SONG.pulses;
-const KINDS = ['santa', 'deer', 'tree'];
+const {songTiming,formatTime,actionNotes,indexAt,movementFrame,longCueState,poseCue} = window.DanceCore;
+const SONGS=window.SONGS;
+let selectedSong=SONGS[0];
+let {duration:DURATION,poseStart:POSE_START,cameraStart:CAMERA_START}=songTiming(selectedSong);
+let BEATS=selectedSong.beats,ACTION_NOTES=actionNotes(selectedSong),PULSES=selectedSong.pulses;
+const KINDS = ['santa', 'deer', 'tree','snowman'];
 const FRIENDS = {
   santa: { name:'聖誕老人', action:'原地踏步', detail:'兩隻腳，輪流踏一踏', icon:'🎅' },
   deer: { name:'小鹿', action:'左右跳', detail:'跟著拍子，輕輕左右跳', icon:'🦌' },
-  tree: { name:'聖誕樹', action:'舉手搖搖', detail:'雙手舉高，身體左右搖', icon:'🎄' }
+  tree: { name:'聖誕樹', action:'舉手搖搖', detail:'雙手舉高，身體左右搖', icon:'🎄' },
+  snowman: {name:'雪人',action:'慢慢轉一圈',detail:'長拍持續四拍，小步慢慢轉一圈',icon:'⛄'}
 };
 let state = 'welcome', previousKind = '', countTimer, cutoffTimer;
 let context, beatEnabled = true, scheduled = new Set(), nodes = new Set();
@@ -29,6 +30,23 @@ const schoolFrame = new Image();schoolFrame.src=asset('assets/school-christmas-f
 const camera = new window.DanceCamera.Camera({frameImage:schoolFrame,mediaDevices:navigator.mediaDevices,videos:[$('camera-preview'),$('camera-live'),$('pose-camera-preview')],onChange:updateCameraUI});
 const autoPhoto = new window.DanceCamera.AutoPhotoSession(camera,{onCapture:takePhoto,onError:cameraError,onChange:updateCameraUI});
 
+function selectSong(id){
+  if(state!=='welcome')return;
+  const chosen=SONGS.find(item=>item.id===id);if(!chosen)return;
+  selectedSong=chosen;({duration:DURATION,poseStart:POSE_START,cameraStart:CAMERA_START}=songTiming(chosen));
+  BEATS=chosen.beats;ACTION_NOTES=actionNotes(chosen);PULSES=chosen.pulses;
+  cameraFailureMessage='';stopTaps();autoPhoto.cancel();clearPhoto();camera.stop();
+  if(song.getAttribute('src')!==asset(chosen.audio)){song.src=asset(chosen.audio);song.load();}
+  for(const [i,el] of currentNotes){el.remove();}currentNotes.clear();lastBeat=-1;previousKind='';
+  document.querySelectorAll('[data-song-id]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.songId===id)));
+  $('selected-song-title').textContent=chosen.title+(id==='dance-1'?' · SNOWFLAKES OF PAPER':' · 聖誕小舞會');
+  $('selected-song-range').textContent=`♫ 原曲 0:00–${formatTime(DURATION)}`;
+  $('game-song-title').textContent=`${chosen.title} · 跟著音樂，一起動起來`;
+  $('duration-label').textContent=`/ ${formatTime(DURATION)}`;
+  $('camera-timing').textContent=`${formatTime(CAMERA_START)} 自動開鏡頭 · ${formatTime(DURATION)} 直接拍照 · 聖誕畫框`;
+  $('camera-dialog-title').textContent=`${formatTime(CAMERA_START)} 自動開鏡頭 · 直接拍大合照`;
+  updateCameraUI();
+}
 function sprite(el, frame) {
   frame = (Math.floor(frame) % 16 + 16) % 16;
   el.style.setProperty('--bx', `${(frame % 4) * 100 / 3}%`);
@@ -52,14 +70,14 @@ function tap(when, cue) {
   if (!context || context.state !== 'running') return;
   const osc = context.createOscillator(), gain = context.createGain();
   osc.type = 'sine';
-  const strong=cue.accent==='strong';
-  osc.frequency.setValueAtTime(strong ? 170 : 580, when);
-  osc.frequency.exponentialRampToValueAtTime(strong ? 65 : 280, when + .055);
+  const strong=cue.accent==='strong',long=cue.kind==='snowman',length=long?Math.min(2.4,cue.end-cue.time)*.85:.09;
+  osc.frequency.setValueAtTime(long?300:strong ? 170 : 580, when);
+  osc.frequency.exponentialRampToValueAtTime(long?210:strong ? 65 : 280, when + .055);
   gain.gain.setValueAtTime(0,when);
-  gain.gain.linearRampToValueAtTime((strong ? .20 : .085)*(.65+.35*cue.strength),when + .003);
-  gain.gain.exponentialRampToValueAtTime(.001,when + .085);
+  gain.gain.linearRampToValueAtTime((long?.095:strong ? .20 : .085)*(.65+.35*cue.strength),when + .003);
+  gain.gain.exponentialRampToValueAtTime(.001,when + length-.005);
   osc.connect(gain); gain.connect(context.destination);
-  osc.start(when); osc.stop(when + .09); nodes.add(osc);
+  osc.start(when); osc.stop(when + length); nodes.add(osc);
   osc.onended = () => { nodes.delete(osc); osc.disconnect(); gain.disconnect(); };
 }
 function scheduleTaps(time) {
@@ -92,7 +110,7 @@ async function start() {
   if (state === 'countdown' || state === 'playing') return;
   try { await unlockAudio(); } catch (_) { /* The music can still play without extra taps. */ }
   clearInterval(countTimer); clearTimeout(cutoffTimer); stopTaps();
-  cameraFailureMessage='';autoPhoto.cancel();clearPhoto();camera.stop();autoPhoto.reset();
+  cameraFailureMessage='';autoPhoto.cancel();clearPhoto();camera.stop();autoPhoto.reset(CAMERA_START);
   generation++;
   if ($('practice').open) $('practice').close();
   if ($('camera-dialog').open) $('camera-dialog').close();
@@ -139,7 +157,7 @@ function finish() {
   $('pause').hidden = true; $('paused').hidden = true;
   $('finish-title').textContent = '定格！望鏡頭！';
   $('finish-sub').textContent = '保持你的聖誕 pose，笑一笑！';
-  document.querySelectorAll('.pose-lineup .toy').forEach((el,i) => sprite(el,[4,8,4][i]));
+  document.querySelectorAll('.pose-lineup .toy').forEach((el,i) => sprite(el,[4,8,4,0][i]));
   updateCameraUI();
   if(autoPhoto.error)cameraError(autoPhoto.error);
   else if(!camera.frameReady){$('finish-title').textContent='相機準備中，先笑一笑！';$('finish-sub').textContent='相機畫面準備好，就會直接拍照，不再倒數。';}
@@ -148,14 +166,15 @@ function updateAction(kind) {
   if (kind === previousKind) return;
   previousKind = kind;
   const f = FRIENDS[kind];
+  $('game').classList.toggle('snowman-mode',kind==='snowman');
   $('character-name').textContent = f.name;
   $('action-title').textContent = f.action;
   $('action-sub').textContent = f.detail;
   $('hero').dataset.toy = kind;
   $('hero').setAttribute('aria-label',`${f.name}示範${f.action}`);
   const idx = KINDS.indexOf(kind);
-  document.querySelector('.side-toy.left .toy').dataset.toy = KINDS[(idx+2)%3];
-  document.querySelector('.side-toy.right .toy').dataset.toy = KINDS[(idx+1)%3];
+  document.querySelector('.side-toy.left .toy').dataset.toy = KINDS[(idx+2)%4];
+  document.querySelector('.side-toy.right .toy').dataset.toy = KINDS[(idx+1)%4];
 }
 function drawNotes(time) {
   // Keep symbols separated on smaller screens; media time is the source of truth.
@@ -165,19 +184,22 @@ function drawNotes(time) {
   for (let i = 0; i < ACTION_NOTES.length; i++) {
     const delta = ACTION_NOTES[i].time - time;
     if (delta > horizon + .1) break;
-    if (delta < -.45) continue;
+    const cue=ACTION_NOTES[i],long=cue.kind==='snowman',remaining=(cue.end??cue.time)-time;
+    if ((long?remaining:delta) < -.45) continue;
     visible.add(i);
     let el = currentNotes.get(i);
     if (!el) {
       el = document.createElement('div'); el.className = 'note';
-      const cue=ACTION_NOTES[i],kind = cue.kind; el.dataset.kind = kind;el.dataset.accent=cue.accent;
+      const kind = cue.kind; el.dataset.kind = kind;el.dataset.accent=cue.accent;el.classList.toggle('long-note',long);
       const im = document.createElement('img'); im.src = asset(`assets/${kind}.webp`); im.alt = FRIENDS[kind].action;
-      const label=document.createElement('span');label.className='accent-badge';label.textContent=cue.accent==='strong'?'重':'副';
-      el.setAttribute('aria-label',`${cue.accent==='strong'?'重拍':'副拍'}：${FRIENDS[kind].action}`);
+      const label=document.createElement('span');label.className='accent-badge';label.textContent=long?'長':cue.accent==='strong'?'重':'副';
+      el.setAttribute('aria-label',`${long?'長拍四拍':cue.accent==='strong'?'重拍':'副拍'}：${FRIENDS[kind].action}`);
+      if(long){const tail=document.createElement('span');tail.className='long-tail';tail.textContent='⛄ 四拍慢慢轉一圈';el.appendChild(tail);}
       el.append(im,label); $('notes').appendChild(el); currentNotes.set(i,el);
     }
     el.style.left = `${18 + delta / horizon * 82}%`;
-    el.style.opacity = delta < -.15 ? String(Math.max(0,1+(delta+.15)/.3)) : '1';
+    if(long)el.style.setProperty('--hold-width',`${(cue.end-cue.time)/horizon*$('lane').clientWidth*.82}px`);
+    const fade=long?remaining:delta;el.style.opacity = fade < -.15 ? String(Math.max(0,1+(fade+.15)/.3)) : '1';
   }
   for (const [i,el] of currentNotes) if (!visible.has(i)) { el.remove(); currentNotes.delete(i); }
 }
@@ -186,7 +208,7 @@ function updateGame(time) {
   const currentCue=ACTION_NOTES[Math.max(0,cueIndex)],kind=currentCue.kind;
   $('game').classList.toggle('pose-mode',time>=POSE_START);
   $('pose-party').hidden=time<POSE_START;
-  $('pose-party').classList.toggle('camera-mode',time>=68);
+  $('pose-party').classList.toggle('camera-mode',time>=CAMERA_START);
   if (time < POSE_START) {
     updateAction(kind);
     const nextCue=ACTION_NOTES.find((cue,i)=>i>cueIndex&&cue.kind!==kind);
@@ -196,19 +218,23 @@ function updateGame(time) {
     } else $('next-cue').textContent = '看角色，跟著做！';
     $('lane-tip').textContent = '重拍有力做 · 副拍輕輕做';
   } else {
-    const cue=poseCue(time);
+    const cue=poseCue(time,selectedSong);
     $('pose-title').textContent=cue.title;$('pose-detail').textContent=cue.detail;
     $('pose-count').textContent=cue.count;$('pose-hint').textContent=cue.hint;
   }
   const displayTime = Math.max(0,time);
-  $('clock').textContent = `${Math.floor(displayTime/60)}:${String(Math.floor(displayTime%60)).padStart(2,'0')}`;
-  $('progress').style.width = `${Math.max(0,time)/75*100}%`;
-  const on = cueIndex >= 0 && time<POSE_START && time-currentCue.time < .25;
+  $('clock').textContent = formatTime(displayTime);
+  $('progress').style.width = `${Math.max(0,time)/DURATION*100}%`;
+  const turn=longCueState(currentCue,time),holding=turn.active&&time<POSE_START;
+  const on = cueIndex >= 0 && time<POSE_START && (holding||time-currentCue.time < .25);
+  $('turn-cue').hidden=!holding;$('turn-cue').style.setProperty('--turn-progress',`${turn.progress*100}%`);
+  $('turn-beat').textContent=String(turn.beat);
+  if(holding)$('lane-tip').textContent='長拍持續四拍 · 慢慢轉一圈';
   const pulse=PULSES[Math.max(0,index)];
-  $('beat-call').textContent=on?`${currentCue.accent==='strong'?'重拍 · 有力做':'副拍 · 輕輕做'}`:'保持姿勢，聽下一個拍子';
-  $('target').dataset.accent=currentCue.accent;
+  $('beat-call').textContent=holding?'長拍 · 慢慢轉，長條完就停！':on?`${currentCue.accent==='strong'?'重拍 · 有力做':'副拍 · 輕輕做'}`:'保持姿勢，聽下一個拍子';
+  $('target').dataset.accent=holding?'long':currentCue.accent;
   $('target').classList.toggle('flash',on);
-  dots.forEach((d,i) => {d.classList.toggle('on',index>=0&&i===pulse.beatInBar-1);d.classList.toggle('action-beat',on&&i===pulse.beatInBar-1);});
+  dots.forEach((d,i) => {d.classList.toggle('on',index>=0&&i===pulse.beatInBar-1);d.classList.toggle('action-beat',on&&i===pulse.beatInBar-1);d.classList.toggle('long-beat',holding);});
   if (cueIndex !== lastBeat && cueIndex >= 0 && time<POSE_START) {
     lastBeat = cueIndex;
     $('hit-spark').classList.remove('pop');
@@ -233,7 +259,7 @@ function updateCameraUI(){
   $('enable-camera').hidden=ready;$('enable-camera').disabled=camera.pending;
   $('enable-camera').textContent=camera.pending?'正在等候相機權限⋯':'預先測試相機';
   $('disable-camera').hidden=!ready&&!camera.pending;
-  $('camera-status').textContent=ready?'相機已準備；1:08 開鏡頭，音樂結束直接拍照。':camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':'1:08 自動開啟相機，音樂結束直接拍照，不必先按這裡。首次使用仍需瀏覽器允許相機。';
+  $('camera-status').textContent=ready?`相機已準備；${formatTime(CAMERA_START)} 開鏡頭，音樂結束直接拍照。`:camera.pending?'正在自動開啟相機。首次使用請在瀏覽器提示中允許相機。':`${formatTime(CAMERA_START)} 自動開啟相機，音樂結束直接拍照，不必先按這裡。首次使用仍需瀏覽器允許相機。`;
   if(cameraFailureMessage)$('camera-status').textContent=cameraFailureMessage;
   $('camera-live').hidden=!ready||!!photoUrl;
   $('pose-lineup').hidden=ready||!!photoUrl;
@@ -252,7 +278,7 @@ function clearPhoto(){
   if(photoUrl)URL.revokeObjectURL(photoUrl);
   photoUrl=null;$('photo-result').removeAttribute('src');$('download-photo').removeAttribute('href');
   $('download-photo').hidden=true;$('photo-flash').hidden=true;
-  $('photo-status').textContent='1:08 自動開啟相機，音樂結束後直接拍照，附上聖誕畫框。';
+  $('photo-status').textContent=`${formatTime(CAMERA_START)} 自動開啟相機，音樂結束後直接拍照，附上聖誕畫框。`;
   updateCameraUI();
 }
 function openCameraSettings(){
@@ -261,7 +287,7 @@ function openCameraSettings(){
   updateCameraUI();$('camera-dialog').showModal();
 }
 async function enableCamera(){
-  cameraFailureMessage='';autoPhoto.reset();await autoPhoto.prepare();
+  cameraFailureMessage='';autoPhoto.reset(CAMERA_START);await autoPhoto.prepare();
 }
 function cameraError(err){
   camera.stop();
@@ -348,7 +374,7 @@ function frame(now) {
   const phase = ['playing','paused','countdown'].includes(state) ? movementFrame(ACTION_NOTES,time) : now/1000*16;
   for (const toy of toys) {
     if (state==='finished' && toy.closest('.pose-lineup')) continue;
-    sprite(toy,phase);
+    sprite(toy,toy.dataset.toy==='snowman'&&!(toy.id==='hero'&&['playing','paused'].includes(state))?now/1000*8:phase);
   }
   if (state==='finished') {
     const remain=Math.max(0,8-Math.floor((now-finishAt)/1000));
@@ -358,5 +384,7 @@ function frame(now) {
   }
   requestAnimationFrame(frame);
 }
+document.querySelectorAll('[data-song-id]').forEach(button=>button.onclick=()=>selectSong(button.dataset.songId));
+selectSong(SONGS[0].id);
 requestAnimationFrame(frame);
 })();

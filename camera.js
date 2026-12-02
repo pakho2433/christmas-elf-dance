@@ -37,7 +37,7 @@
   }
   class AutoPhotoSession {
     constructor(camera,{onCapture,onError=()=>{},onChange=()=>{}}){this.camera=camera;this.onCapture=onCapture;this.onError=onError;this.onChange=onChange;this.token=0;this.reset();}
-    reset(){this.token++;this.enabled=true;this.requested=false;this.pending=false;this.started=false;this.error=null;}
+    reset(cameraStart=68){this.cameraStart=cameraStart;this.token++;this.enabled=true;this.requested=false;this.pending=false;this.started=false;this.error=null;}
     async prepare(){
       if(!this.enabled||this.requested||this.error)return;
       const token=++this.token;this.requested=true;this.pending=true;this.onChange();
@@ -46,7 +46,7 @@
       finally{if(token===this.token){this.pending=false;this.onChange();}}
     }
     update({time,finished,visible,hasPhoto}){
-      if(!this.enabled||!visible||hasPhoto||this.error||(!finished&&time<68))return;
+      if(!this.enabled||!visible||hasPhoto||this.error||(!finished&&time<this.cameraStart))return;
       if(!this.requested)void this.prepare();
       if(finished&&!this.pending&&this.camera.frameReady&&!this.started){this.started=true;this.onCapture();}
     }

@@ -10,17 +10,48 @@ test('animation follows actual cue intervals instead of assuming a constant temp
   assert.equal(core.movementFrame(cues,.3),0);assert.equal(core.movementFrame(cues,.4),0);
   assert(Math.abs(core.movementFrame(cues,1.15)-4)<1e-9);assert.equal(core.movementFrame(cues,1.9),8);
 });
-test('every musical beat has a movement, with acoustic rather than fixed accents',()=>{
+test('every original musical beat is covered by a single action or a four-beat snowman hold',()=>{
   const song=require('./assets/beats.json'),cues=core.actionNotes(song);
   assert.equal(song.beats.length,150);assert.equal(song.duration,75);
   assert(song.beats.includes(25.26));assert(song.beats.includes(32.26));
   assert(cues.some(c=>c.beatInBar===1&&c.accent==='secondary'));
   assert(cues.some(c=>c.beatInBar===2&&c.accent==='strong'));
   assert(cues.some(c=>c.beatInBar===4&&c.accent==='strong'));
-  assert.deepEqual(cues.map(c=>c.time),song.beats.filter(t=>t<64));
+  assert.deepEqual(cues.flatMap(c=>song.beats.slice(c.beatIndex,c.beatIndex+c.holdBeats)),song.beats.filter(t=>t<64));
   assert.deepEqual([...new Set(cues.map(c=>c.beatInBar))].sort(),[1,2,3,4]);
-  for(let i=1;i<cues.length;i++){const gap=cues[i].time-cues[i-1].time;assert(gap>=.40&&gap<=.65);}
+  for(let i=1;i<cues.length;i++){const gap=cues[i].time-cues[i-1].time;assert(gap>=.40&&gap<=2.2);}
   assert(cues.every(c=>c.time<64&&['strong','secondary'].includes(c.accent)));
+});
+
+test('the two selected songs have distinct sources, correct cut-offs and four kinds of actions',()=>{
+  const songs=require('./assets/songs.json');assert.equal(songs.length,2);
+  assert.deepEqual(songs.map(s=>s.duration),[75,69]);assert.notEqual(songs[0].audio,songs[1].audio);
+  assert.deepEqual(songs.map(s=>core.songTiming(s).cameraStart),[68,62]);
+  assert.deepEqual(songs.map(s=>core.songTiming(s).poseStart),[64,58]);
+  for(const song of songs){
+    const cues=core.actionNotes(song),timing=core.songTiming(song);
+    assert.deepEqual([...new Set(cues.map(c=>c.kind))].sort(),['deer','santa','snowman','tree']);
+    assert.deepEqual(cues.flatMap(c=>song.beats.slice(c.beatIndex,c.beatIndex+c.holdBeats)),song.beats.filter(t=>t<timing.poseStart));
+    const turns=cues.filter(c=>c.kind==='snowman');assert(turns.length>=4);
+    for(const cue of turns){assert.equal(cue.holdBeats,4);assert.equal(cue.end,song.pulses[cue.beatIndex+4].time);assert(cue.end<timing.poseStart);}
+    assert.equal(core.poseCue(timing.poseStart-.01,song),null);assert.equal(core.poseCue(timing.poseStart,song).title,'聖誕大合照！');
+    assert.equal(core.poseCue(timing.cameraStart,song).title,'望鏡頭，擺好 pose！');
+  }
+});
+
+test('a long cue makes one continuous complete turn across four beats',()=>{
+  const cue={kind:'snowman',time:10,end:12,holdBeats:4};
+  for(let i=0;i<4;i++){const time=10+i*.5;assert.equal(core.longCueState(cue,time).beat,i+1);assert.equal(core.movementFrame([cue],time),i*4);}
+  assert.equal(core.longCueState(cue,12).active,false);assert.equal(core.movementFrame([cue],12),16);
+});
+
+test('second song camera starts at 62 seconds and captures at its own 69-second ending',async()=>{
+  let opens=0,captures=0;const camera={frameReady:true,async start(){opens++;}};
+  const flow=new AutoPhotoSession(camera,{onCapture:()=>captures++});flow.reset(62);
+  flow.update({time:61.99,finished:false,visible:true});assert.equal(opens,0);
+  flow.update({time:62,finished:false,visible:true});await new Promise(setImmediate);assert.equal(opens,1);assert.equal(captures,0);
+  flow.update({time:68.99,finished:false,visible:true});assert.equal(captures,0);
+  flow.update({time:69,finished:true,visible:true});assert.equal(captures,1);
 });
 test('pose prepares before the camera and never adds a countdown after it opens',()=>{
   assert.equal(core.DURATION,75);assert.equal(core.poseCue(63.99),null);

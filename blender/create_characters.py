@@ -1,4 +1,4 @@
-"""Blender 5.x: original toy characters, two-beat movement loops and transparent frames."""
+"""Blender 5.x: four original toy characters, movement loops and a full snowman turn."""
 import bpy, math, os, sys
 from mathutils import Vector
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -147,6 +147,26 @@ mesh=bpy.data.meshes.new('Star');mesh.from_pydata(verts,[],[tuple(range(10))]);m
 o=bpy.data.objects.new('Golden star',mesh);scene.collection.objects.link(o);o.parent=t;o.data.materials.append(gold)
 sol=o.modifiers.new('Toy thickness','SOLIDIFY');sol.thickness=.10
 bev=o.modifiers.new('Rounded star','BEVEL');bev.width=.025;bev.segments=3
+# Snowman: one complete gentle turn over a sustained four-beat cue.
+n=empty('Snowman');roots['snowman']=n
+sphere('Snow lower body',(0,0,.62),(.56,.44,.58),white,n)
+sphere('Snow upper body',(0,0,1.25),(.43,.36,.43),white,n)
+sphere('Snowman head',(0,-.015,1.95),(.40,.34,.40),white,n)
+face(n,2.02,-.335,.155)
+carrot=cone('Carrot nose',(0,-.46,1.88),.075,.006,.29,gold,n);carrot.rotation_euler.x=math.pi/2
+for z in [.55,.87,1.18]:sphere('Coal button',(0,-.42,z),(.055,.035,.055),dark,n)
+sphere('Red winter scarf',(0,0,1.59),(.39,.35,.09),red,n)
+sc=sphere('Long scarf end',(.23,-.35,1.31),(.10,.055,.30),red,n);sc.rotation_euler.y=-.18
+for side in [-1,1]:
+    rod('Twig arm',(side*.34,0,1.34),(side*.77,-.02,1.62),.045,brown,n)
+    rod('Twig finger',(side*.62,-.01,1.53),(side*.64,-.01,1.76),.034,brown,n)
+    sphere('Snow mitten',(side*.78,-.02,1.63),(.12,.10,.13),white,n)
+    sphere('Snow shoe',(side*.23,-.11,.16),(.20,.26,.11),dark,n)
+cone('Top hat brim',(0,0,2.31),.46,.46,.085,dark,n)
+cone('Top hat crown',(0,0,2.53),.29,.27,.40,dark,n)
+cone('Hat red ribbon',(0,0,2.39),.297,.294,.09,red,n)
+sphere('Hat holly leaf',(.24,-.21,2.44),(.11,.035,.05),green,n)
+for x in [.18,.24]:sphere('Hat berry',(x,-.25,2.41),(.04,.035,.04),red,n)
 for f in range(1,18):
     p=(f-1)/16*2*math.pi
     body.location.z=.035*math.cos(2*p)
@@ -163,6 +183,8 @@ for f in range(1,18):
     d.rotation_euler.y=-.08*math.sin(p)
     for prop in ['location','rotation_euler']:d.keyframe_insert(prop,frame=f)
     t.rotation_euler.y=.11*math.sin(p);t.keyframe_insert('rotation_euler',frame=f)
+    n.rotation_euler.z=p;n.keyframe_insert('rotation_euler',frame=f)
+    n.location.z=.025*math.sin(p*2);n.keyframe_insert('location',frame=f)
 bpy.ops.object.camera_add(location=(0,-9,4.0))
 cam=bpy.context.object;cam.name='Portrait camera'
 cam.rotation_euler=(Vector((0,0,1.55))-cam.location).to_track_quat('-Z','Y').to_euler()
@@ -170,6 +192,7 @@ cam.data.type='ORTHO';cam.data.ortho_scale=3.8;scene.camera=cam
 scene.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT,'blender','Christmas_Elf_Dance.blend'))
 for name,root in roots.items():
+    if '--snowman-only' in sys.argv and name!='snowman':continue
     for n,r in roots.items():
         for obj in [r,*r.children_recursive]:obj.hide_render=n!=name
     for f in range(1,17):
@@ -179,6 +202,9 @@ for name,root in roots.items():
     print('RENDERED',name,flush=True)
 for r in roots.values():
     for obj in [r,*r.children_recursive]:obj.hide_render=False
-s.location.x=-1.8;d.location.x=0;t.location.x=1.8
+for index,root in enumerate(roots.values()):
+    placement=empty('Character stage placement '+str(index));placement.location.x=-2.7+index*1.8;root.parent=placement
+cam.location=(0,-12,5);cam.rotation_euler=(Vector((0,0,1.5))-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.ortho_scale=9
+scene.render.resolution_x=1536;scene.render.resolution_y=768
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT,'blender','Christmas_Elf_Dance.blend'))
 print('ALL_CHARACTERS_COMPLETE',flush=True)

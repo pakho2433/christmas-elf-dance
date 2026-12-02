@@ -1,13 +1,14 @@
 {
   "duration": 75,
   "estimatedBpm": 120.0,
-  "chartVersion": "every-musical-beat-20261202",
+  "chartVersion": "two-dances-snowman-20261202",
   "analysis": {
     "beatTracker": "Beat This! final0",
     "checkpointSha1": "e1506282faf66ca10e8ab50ee26bd542b7b9ff0a",
-    "accentSource": "local low/mid/high percussive attack energy, relative to surrounding 8 seconds",
-    "selection": "Every detected musical pulse before the pose; strength follows local acoustic energy, not a fixed beat number",
-    "humanAuditoryVerification": false
+    "accentSource": "local low/mid/high percussive attack energy relative to surrounding 8 seconds",
+    "selection": "All musical pulses, except four-beat snowman holds in relatively sustained harmonic bars",
+    "humanAuditoryVerification": false,
+    "longCueInterpretation": "Four-beat classroom choreography selected from harmonic continuity; not a vocal note transcription"
   },
   "beats": [
     0.14,
@@ -1111,7 +1112,9 @@
       "strength": 0.825,
       "beatIndex": 0,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 0.64,
+      "holdBeats": 1
     },
     {
       "time": 0.64,
@@ -1120,7 +1123,9 @@
       "strength": 0.248,
       "beatIndex": 1,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 1.14,
+      "holdBeats": 1
     },
     {
       "time": 1.14,
@@ -1129,7 +1134,9 @@
       "strength": 0.97,
       "beatIndex": 2,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 1.64,
+      "holdBeats": 1
     },
     {
       "time": 1.64,
@@ -1138,7 +1145,9 @@
       "strength": 0.0,
       "beatIndex": 3,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 2.14,
+      "holdBeats": 1
     },
     {
       "time": 2.14,
@@ -1147,7 +1156,9 @@
       "strength": 0.0,
       "beatIndex": 4,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 2.64,
+      "holdBeats": 1
     },
     {
       "time": 2.64,
@@ -1156,7 +1167,9 @@
       "strength": 0.242,
       "beatIndex": 5,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 3.14,
+      "holdBeats": 1
     },
     {
       "time": 3.14,
@@ -1165,7 +1178,9 @@
       "strength": 0.659,
       "beatIndex": 6,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 3.64,
+      "holdBeats": 1
     },
     {
       "time": 3.64,
@@ -1174,7 +1189,9 @@
       "strength": 1.0,
       "beatIndex": 7,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 4.14,
+      "holdBeats": 1
     },
     {
       "time": 4.14,
@@ -1183,7 +1200,9 @@
       "strength": 1.0,
       "beatIndex": 8,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 4.64,
+      "holdBeats": 1
     },
     {
       "time": 4.64,
@@ -1192,7 +1211,9 @@
       "strength": 0.046,
       "beatIndex": 9,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 5.14,
+      "holdBeats": 1
     },
     {
       "time": 5.14,
@@ -1201,7 +1222,9 @@
       "strength": 0.938,
       "beatIndex": 10,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 5.64,
+      "holdBeats": 1
     },
     {
       "time": 5.64,
@@ -1210,7 +1233,9 @@
       "strength": 0.0,
       "beatIndex": 11,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 6.14,
+      "holdBeats": 1
     },
     {
       "time": 6.14,
@@ -1219,7 +1244,9 @@
       "strength": 0.948,
       "beatIndex": 12,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 6.62,
+      "holdBeats": 1
     },
     {
       "time": 6.62,
@@ -1228,7 +1255,9 @@
       "strength": 0.0,
       "beatIndex": 13,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 7.14,
+      "holdBeats": 1
     },
     {
       "time": 7.14,
@@ -1237,7 +1266,9 @@
       "strength": 0.0,
       "beatIndex": 14,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 7.64,
+      "holdBeats": 1
     },
     {
       "time": 7.64,
@@ -1246,7 +1277,9 @@
       "strength": 0.853,
       "beatIndex": 15,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 8.12,
+      "holdBeats": 1
     },
     {
       "time": 8.12,
@@ -1255,7 +1288,9 @@
       "strength": 1.0,
       "beatIndex": 16,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 8.64,
+      "holdBeats": 1
     },
     {
       "time": 8.64,
@@ -1264,7 +1299,9 @@
       "strength": 0.469,
       "beatIndex": 17,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 9.14,
+      "holdBeats": 1
     },
     {
       "time": 9.14,
@@ -1273,7 +1310,9 @@
       "strength": 1.0,
       "beatIndex": 18,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 9.64,
+      "holdBeats": 1
     },
     {
       "time": 9.64,
@@ -1282,7 +1321,9 @@
       "strength": 0.187,
       "beatIndex": 19,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 10.12,
+      "holdBeats": 1
     },
     {
       "time": 10.12,
@@ -1291,7 +1332,9 @@
       "strength": 0.797,
       "beatIndex": 20,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 10.64,
+      "holdBeats": 1
     },
     {
       "time": 10.64,
@@ -1300,7 +1343,9 @@
       "strength": 0.482,
       "beatIndex": 21,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 11.14,
+      "holdBeats": 1
     },
     {
       "time": 11.14,
@@ -1309,7 +1354,9 @@
       "strength": 0.04,
       "beatIndex": 22,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 11.62,
+      "holdBeats": 1
     },
     {
       "time": 11.62,
@@ -1318,7 +1365,9 @@
       "strength": 0.259,
       "beatIndex": 23,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 12.14,
+      "holdBeats": 1
     },
     {
       "time": 12.14,
@@ -1327,7 +1376,9 @@
       "strength": 0.202,
       "beatIndex": 24,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 12.64,
+      "holdBeats": 1
     },
     {
       "time": 12.64,
@@ -1336,7 +1387,9 @@
       "strength": 0.0,
       "beatIndex": 25,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 13.12,
+      "holdBeats": 1
     },
     {
       "time": 13.12,
@@ -1345,7 +1398,9 @@
       "strength": 0.162,
       "beatIndex": 26,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 13.62,
+      "holdBeats": 1
     },
     {
       "time": 13.62,
@@ -1354,7 +1409,9 @@
       "strength": 0.0,
       "beatIndex": 27,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 14.12,
+      "holdBeats": 1
     },
     {
       "time": 14.12,
@@ -1362,35 +1419,10 @@
       "bar": 7,
       "strength": 0.312,
       "beatIndex": 28,
-      "kind": "deer",
-      "accent": "secondary"
-    },
-    {
-      "time": 14.62,
-      "beatInBar": 2,
-      "bar": 7,
-      "strength": 1.0,
-      "beatIndex": 29,
-      "kind": "deer",
-      "accent": "strong"
-    },
-    {
-      "time": 15.12,
-      "beatInBar": 3,
-      "bar": 7,
-      "strength": 1.0,
-      "beatIndex": 30,
-      "kind": "deer",
-      "accent": "strong"
-    },
-    {
-      "time": 15.62,
-      "beatInBar": 4,
-      "bar": 7,
-      "strength": 1.0,
-      "beatIndex": 31,
-      "kind": "deer",
-      "accent": "strong"
+      "kind": "snowman",
+      "accent": "secondary",
+      "end": 16.12,
+      "holdBeats": 4
     },
     {
       "time": 16.12,
@@ -1399,7 +1431,9 @@
       "strength": 0.0,
       "beatIndex": 32,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 16.64,
+      "holdBeats": 1
     },
     {
       "time": 16.64,
@@ -1408,7 +1442,9 @@
       "strength": 0.365,
       "beatIndex": 33,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 17.12,
+      "holdBeats": 1
     },
     {
       "time": 17.12,
@@ -1417,7 +1453,9 @@
       "strength": 0.133,
       "beatIndex": 34,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 17.62,
+      "holdBeats": 1
     },
     {
       "time": 17.62,
@@ -1426,7 +1464,9 @@
       "strength": 0.306,
       "beatIndex": 35,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 18.12,
+      "holdBeats": 1
     },
     {
       "time": 18.12,
@@ -1435,7 +1475,9 @@
       "strength": 0.163,
       "beatIndex": 36,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 18.64,
+      "holdBeats": 1
     },
     {
       "time": 18.64,
@@ -1444,7 +1486,9 @@
       "strength": 0.166,
       "beatIndex": 37,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 19.12,
+      "holdBeats": 1
     },
     {
       "time": 19.12,
@@ -1453,7 +1497,9 @@
       "strength": 0.395,
       "beatIndex": 38,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 19.62,
+      "holdBeats": 1
     },
     {
       "time": 19.62,
@@ -1462,7 +1508,9 @@
       "strength": 1.0,
       "beatIndex": 39,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 20.12,
+      "holdBeats": 1
     },
     {
       "time": 20.12,
@@ -1471,7 +1519,9 @@
       "strength": 0.487,
       "beatIndex": 40,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 20.64,
+      "holdBeats": 1
     },
     {
       "time": 20.64,
@@ -1480,7 +1530,9 @@
       "strength": 0.362,
       "beatIndex": 41,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 21.14,
+      "holdBeats": 1
     },
     {
       "time": 21.14,
@@ -1489,7 +1541,9 @@
       "strength": 0.674,
       "beatIndex": 42,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 21.64,
+      "holdBeats": 1
     },
     {
       "time": 21.64,
@@ -1498,7 +1552,9 @@
       "strength": 1.0,
       "beatIndex": 43,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 22.14,
+      "holdBeats": 1
     },
     {
       "time": 22.14,
@@ -1506,35 +1562,10 @@
       "bar": 11,
       "strength": 0.234,
       "beatIndex": 44,
-      "kind": "tree",
-      "accent": "secondary"
-    },
-    {
-      "time": 22.64,
-      "beatInBar": 2,
-      "bar": 11,
-      "strength": 0.0,
-      "beatIndex": 45,
-      "kind": "tree",
-      "accent": "secondary"
-    },
-    {
-      "time": 23.12,
-      "beatInBar": 3,
-      "bar": 11,
-      "strength": 0.0,
-      "beatIndex": 46,
-      "kind": "tree",
-      "accent": "secondary"
-    },
-    {
-      "time": 23.62,
-      "beatInBar": 4,
-      "bar": 11,
-      "strength": 1.0,
-      "beatIndex": 47,
-      "kind": "tree",
-      "accent": "strong"
+      "kind": "snowman",
+      "accent": "secondary",
+      "end": 24.14,
+      "holdBeats": 4
     },
     {
       "time": 24.14,
@@ -1543,7 +1574,9 @@
       "strength": 0.982,
       "beatIndex": 48,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 24.64,
+      "holdBeats": 1
     },
     {
       "time": 24.64,
@@ -1552,7 +1585,9 @@
       "strength": 0.0,
       "beatIndex": 49,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 25.26,
+      "holdBeats": 1
     },
     {
       "time": 25.26,
@@ -1561,7 +1596,9 @@
       "strength": 0.039,
       "beatIndex": 50,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 25.76,
+      "holdBeats": 1
     },
     {
       "time": 25.76,
@@ -1570,7 +1607,9 @@
       "strength": 1.0,
       "beatIndex": 51,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 26.26,
+      "holdBeats": 1
     },
     {
       "time": 26.26,
@@ -1578,35 +1617,10 @@
       "bar": 13,
       "strength": 0.175,
       "beatIndex": 52,
-      "kind": "santa",
-      "accent": "secondary"
-    },
-    {
-      "time": 26.76,
-      "beatInBar": 2,
-      "bar": 13,
-      "strength": 0.63,
-      "beatIndex": 53,
-      "kind": "santa",
-      "accent": "secondary"
-    },
-    {
-      "time": 27.26,
-      "beatInBar": 3,
-      "bar": 13,
-      "strength": 0.664,
-      "beatIndex": 54,
-      "kind": "santa",
-      "accent": "strong"
-    },
-    {
-      "time": 27.76,
-      "beatInBar": 4,
-      "bar": 13,
-      "strength": 0.0,
-      "beatIndex": 55,
-      "kind": "santa",
-      "accent": "secondary"
+      "kind": "snowman",
+      "accent": "secondary",
+      "end": 28.26,
+      "holdBeats": 4
     },
     {
       "time": 28.26,
@@ -1615,7 +1629,9 @@
       "strength": 0.738,
       "beatIndex": 56,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 28.76,
+      "holdBeats": 1
     },
     {
       "time": 28.76,
@@ -1624,7 +1640,9 @@
       "strength": 0.398,
       "beatIndex": 57,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 29.26,
+      "holdBeats": 1
     },
     {
       "time": 29.26,
@@ -1633,7 +1651,9 @@
       "strength": 0.314,
       "beatIndex": 58,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 29.76,
+      "holdBeats": 1
     },
     {
       "time": 29.76,
@@ -1642,7 +1662,9 @@
       "strength": 0.0,
       "beatIndex": 59,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 30.26,
+      "holdBeats": 1
     },
     {
       "time": 30.26,
@@ -1651,7 +1673,9 @@
       "strength": 0.0,
       "beatIndex": 60,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 30.76,
+      "holdBeats": 1
     },
     {
       "time": 30.76,
@@ -1660,7 +1684,9 @@
       "strength": 0.0,
       "beatIndex": 61,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 31.26,
+      "holdBeats": 1
     },
     {
       "time": 31.26,
@@ -1669,7 +1695,9 @@
       "strength": 0.818,
       "beatIndex": 62,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 31.76,
+      "holdBeats": 1
     },
     {
       "time": 31.76,
@@ -1678,7 +1706,9 @@
       "strength": 0.6,
       "beatIndex": 63,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 32.26,
+      "holdBeats": 1
     },
     {
       "time": 32.26,
@@ -1687,7 +1717,9 @@
       "strength": 0.552,
       "beatIndex": 64,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 32.76,
+      "holdBeats": 1
     },
     {
       "time": 32.76,
@@ -1696,7 +1728,9 @@
       "strength": 1.0,
       "beatIndex": 65,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 33.26,
+      "holdBeats": 1
     },
     {
       "time": 33.26,
@@ -1705,7 +1739,9 @@
       "strength": 1.0,
       "beatIndex": 66,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 33.76,
+      "holdBeats": 1
     },
     {
       "time": 33.76,
@@ -1714,7 +1750,9 @@
       "strength": 1.0,
       "beatIndex": 67,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 34.26,
+      "holdBeats": 1
     },
     {
       "time": 34.26,
@@ -1723,7 +1761,9 @@
       "strength": 0.089,
       "beatIndex": 68,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 34.76,
+      "holdBeats": 1
     },
     {
       "time": 34.76,
@@ -1732,7 +1772,9 @@
       "strength": 0.816,
       "beatIndex": 69,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 35.26,
+      "holdBeats": 1
     },
     {
       "time": 35.26,
@@ -1741,7 +1783,9 @@
       "strength": 0.463,
       "beatIndex": 70,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 35.76,
+      "holdBeats": 1
     },
     {
       "time": 35.76,
@@ -1750,7 +1794,9 @@
       "strength": 0.622,
       "beatIndex": 71,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 36.24,
+      "holdBeats": 1
     },
     {
       "time": 36.24,
@@ -1758,35 +1804,10 @@
       "bar": 18,
       "strength": 0.834,
       "beatIndex": 72,
-      "kind": "deer",
-      "accent": "strong"
-    },
-    {
-      "time": 36.76,
-      "beatInBar": 2,
-      "bar": 18,
-      "strength": 0.866,
-      "beatIndex": 73,
-      "kind": "deer",
-      "accent": "strong"
-    },
-    {
-      "time": 37.26,
-      "beatInBar": 3,
-      "bar": 18,
-      "strength": 0.886,
-      "beatIndex": 74,
-      "kind": "deer",
-      "accent": "strong"
-    },
-    {
-      "time": 37.76,
-      "beatInBar": 4,
-      "bar": 18,
-      "strength": 1.0,
-      "beatIndex": 75,
-      "kind": "deer",
-      "accent": "strong"
+      "kind": "snowman",
+      "accent": "strong",
+      "end": 38.24,
+      "holdBeats": 4
     },
     {
       "time": 38.24,
@@ -1795,7 +1816,9 @@
       "strength": 0.0,
       "beatIndex": 76,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 38.76,
+      "holdBeats": 1
     },
     {
       "time": 38.76,
@@ -1804,7 +1827,9 @@
       "strength": 1.0,
       "beatIndex": 77,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 39.26,
+      "holdBeats": 1
     },
     {
       "time": 39.26,
@@ -1813,7 +1838,9 @@
       "strength": 0.474,
       "beatIndex": 78,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 39.74,
+      "holdBeats": 1
     },
     {
       "time": 39.74,
@@ -1822,7 +1849,9 @@
       "strength": 0.476,
       "beatIndex": 79,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 40.24,
+      "holdBeats": 1
     },
     {
       "time": 40.24,
@@ -1830,35 +1859,10 @@
       "bar": 20,
       "strength": 0.631,
       "beatIndex": 80,
-      "kind": "tree",
-      "accent": "secondary"
-    },
-    {
-      "time": 40.76,
-      "beatInBar": 2,
-      "bar": 20,
-      "strength": 0.495,
-      "beatIndex": 81,
-      "kind": "tree",
-      "accent": "secondary"
-    },
-    {
-      "time": 41.26,
-      "beatInBar": 3,
-      "bar": 20,
-      "strength": 0.0,
-      "beatIndex": 82,
-      "kind": "tree",
-      "accent": "secondary"
-    },
-    {
-      "time": 41.76,
-      "beatInBar": 4,
-      "bar": 20,
-      "strength": 0.835,
-      "beatIndex": 83,
-      "kind": "tree",
-      "accent": "strong"
+      "kind": "snowman",
+      "accent": "secondary",
+      "end": 42.26,
+      "holdBeats": 4
     },
     {
       "time": 42.26,
@@ -1867,7 +1871,9 @@
       "strength": 0.316,
       "beatIndex": 84,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 42.76,
+      "holdBeats": 1
     },
     {
       "time": 42.76,
@@ -1876,7 +1882,9 @@
       "strength": 0.0,
       "beatIndex": 85,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 43.26,
+      "holdBeats": 1
     },
     {
       "time": 43.26,
@@ -1885,7 +1893,9 @@
       "strength": 0.0,
       "beatIndex": 86,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 43.76,
+      "holdBeats": 1
     },
     {
       "time": 43.76,
@@ -1894,7 +1904,9 @@
       "strength": 0.0,
       "beatIndex": 87,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 44.26,
+      "holdBeats": 1
     },
     {
       "time": 44.26,
@@ -1903,7 +1915,9 @@
       "strength": 0.751,
       "beatIndex": 88,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 44.76,
+      "holdBeats": 1
     },
     {
       "time": 44.76,
@@ -1912,7 +1926,9 @@
       "strength": 0.143,
       "beatIndex": 89,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 45.26,
+      "holdBeats": 1
     },
     {
       "time": 45.26,
@@ -1921,7 +1937,9 @@
       "strength": 0.713,
       "beatIndex": 90,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 45.76,
+      "holdBeats": 1
     },
     {
       "time": 45.76,
@@ -1930,7 +1948,9 @@
       "strength": 0.304,
       "beatIndex": 91,
       "kind": "tree",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 46.26,
+      "holdBeats": 1
     },
     {
       "time": 46.26,
@@ -1939,7 +1959,9 @@
       "strength": 1.0,
       "beatIndex": 92,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 46.76,
+      "holdBeats": 1
     },
     {
       "time": 46.76,
@@ -1948,7 +1970,9 @@
       "strength": 1.0,
       "beatIndex": 93,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 47.24,
+      "holdBeats": 1
     },
     {
       "time": 47.24,
@@ -1957,7 +1981,9 @@
       "strength": 0.782,
       "beatIndex": 94,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 47.76,
+      "holdBeats": 1
     },
     {
       "time": 47.76,
@@ -1966,7 +1992,9 @@
       "strength": 1.0,
       "beatIndex": 95,
       "kind": "tree",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 48.26,
+      "holdBeats": 1
     },
     {
       "time": 48.26,
@@ -1974,35 +2002,10 @@
       "bar": 24,
       "strength": 0.235,
       "beatIndex": 96,
-      "kind": "santa",
-      "accent": "secondary"
-    },
-    {
-      "time": 48.76,
-      "beatInBar": 2,
-      "bar": 24,
-      "strength": 0.927,
-      "beatIndex": 97,
-      "kind": "santa",
-      "accent": "strong"
-    },
-    {
-      "time": 49.26,
-      "beatInBar": 3,
-      "bar": 24,
-      "strength": 0.0,
-      "beatIndex": 98,
-      "kind": "santa",
-      "accent": "secondary"
-    },
-    {
-      "time": 49.76,
-      "beatInBar": 4,
-      "bar": 24,
-      "strength": 0.475,
-      "beatIndex": 99,
-      "kind": "santa",
-      "accent": "secondary"
+      "kind": "snowman",
+      "accent": "secondary",
+      "end": 50.26,
+      "holdBeats": 4
     },
     {
       "time": 50.26,
@@ -2011,7 +2014,9 @@
       "strength": 0.0,
       "beatIndex": 100,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 50.76,
+      "holdBeats": 1
     },
     {
       "time": 50.76,
@@ -2020,7 +2025,9 @@
       "strength": 0.874,
       "beatIndex": 101,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 51.26,
+      "holdBeats": 1
     },
     {
       "time": 51.26,
@@ -2029,7 +2036,9 @@
       "strength": 0.055,
       "beatIndex": 102,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 51.76,
+      "holdBeats": 1
     },
     {
       "time": 51.76,
@@ -2038,7 +2047,9 @@
       "strength": 0.872,
       "beatIndex": 103,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 52.26,
+      "holdBeats": 1
     },
     {
       "time": 52.26,
@@ -2047,7 +2058,9 @@
       "strength": 0.44,
       "beatIndex": 104,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 52.76,
+      "holdBeats": 1
     },
     {
       "time": 52.76,
@@ -2056,7 +2069,9 @@
       "strength": 0.709,
       "beatIndex": 105,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 53.26,
+      "holdBeats": 1
     },
     {
       "time": 53.26,
@@ -2065,7 +2080,9 @@
       "strength": 0.394,
       "beatIndex": 106,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 53.76,
+      "holdBeats": 1
     },
     {
       "time": 53.76,
@@ -2074,7 +2091,9 @@
       "strength": 0.887,
       "beatIndex": 107,
       "kind": "santa",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 54.26,
+      "holdBeats": 1
     },
     {
       "time": 54.26,
@@ -2083,7 +2102,9 @@
       "strength": 0.108,
       "beatIndex": 108,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 54.76,
+      "holdBeats": 1
     },
     {
       "time": 54.76,
@@ -2092,7 +2113,9 @@
       "strength": 0.176,
       "beatIndex": 109,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 55.26,
+      "holdBeats": 1
     },
     {
       "time": 55.26,
@@ -2101,7 +2124,9 @@
       "strength": 0.0,
       "beatIndex": 110,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 55.76,
+      "holdBeats": 1
     },
     {
       "time": 55.76,
@@ -2110,7 +2135,9 @@
       "strength": 0.648,
       "beatIndex": 111,
       "kind": "santa",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 56.26,
+      "holdBeats": 1
     },
     {
       "time": 56.26,
@@ -2118,35 +2145,10 @@
       "bar": 28,
       "strength": 0.0,
       "beatIndex": 112,
-      "kind": "deer",
-      "accent": "secondary"
-    },
-    {
-      "time": 56.76,
-      "beatInBar": 2,
-      "bar": 28,
-      "strength": 0.762,
-      "beatIndex": 113,
-      "kind": "deer",
-      "accent": "strong"
-    },
-    {
-      "time": 57.26,
-      "beatInBar": 3,
-      "bar": 28,
-      "strength": 0.0,
-      "beatIndex": 114,
-      "kind": "deer",
-      "accent": "secondary"
-    },
-    {
-      "time": 57.76,
-      "beatInBar": 4,
-      "bar": 28,
-      "strength": 1.0,
-      "beatIndex": 115,
-      "kind": "deer",
-      "accent": "strong"
+      "kind": "snowman",
+      "accent": "secondary",
+      "end": 58.24,
+      "holdBeats": 4
     },
     {
       "time": 58.24,
@@ -2155,7 +2157,9 @@
       "strength": 0.133,
       "beatIndex": 116,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 58.76,
+      "holdBeats": 1
     },
     {
       "time": 58.76,
@@ -2164,7 +2168,9 @@
       "strength": 1.0,
       "beatIndex": 117,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 59.26,
+      "holdBeats": 1
     },
     {
       "time": 59.26,
@@ -2173,7 +2179,9 @@
       "strength": 0.35,
       "beatIndex": 118,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 59.76,
+      "holdBeats": 1
     },
     {
       "time": 59.76,
@@ -2182,7 +2190,9 @@
       "strength": 1.0,
       "beatIndex": 119,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 60.26,
+      "holdBeats": 1
     },
     {
       "time": 60.26,
@@ -2191,7 +2201,9 @@
       "strength": 0.41,
       "beatIndex": 120,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 60.76,
+      "holdBeats": 1
     },
     {
       "time": 60.76,
@@ -2200,7 +2212,9 @@
       "strength": 0.904,
       "beatIndex": 121,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 61.28,
+      "holdBeats": 1
     },
     {
       "time": 61.28,
@@ -2209,7 +2223,9 @@
       "strength": 0.734,
       "beatIndex": 122,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 61.76,
+      "holdBeats": 1
     },
     {
       "time": 61.76,
@@ -2218,7 +2234,9 @@
       "strength": 0.158,
       "beatIndex": 123,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 62.26,
+      "holdBeats": 1
     },
     {
       "time": 62.26,
@@ -2227,7 +2245,9 @@
       "strength": 0.0,
       "beatIndex": 124,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 62.78,
+      "holdBeats": 1
     },
     {
       "time": 62.78,
@@ -2236,7 +2256,9 @@
       "strength": 0.858,
       "beatIndex": 125,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 63.26,
+      "holdBeats": 1
     },
     {
       "time": 63.26,
@@ -2245,7 +2267,9 @@
       "strength": 0.001,
       "beatIndex": 126,
       "kind": "deer",
-      "accent": "secondary"
+      "accent": "secondary",
+      "end": 63.76,
+      "holdBeats": 1
     },
     {
       "time": 63.76,
@@ -2254,7 +2278,15 @@
       "strength": 1.0,
       "beatIndex": 127,
       "kind": "deer",
-      "accent": "strong"
+      "accent": "strong",
+      "end": 64,
+      "holdBeats": 1
     }
-  ]
+  ],
+  "id": "dance-1",
+  "title": "舞蹈選擇一",
+  "audio": "assets/snowflakes-75s.mp3",
+  "poseStart": 64,
+  "cameraStart": 68,
+  "poseReady": 72
 }
